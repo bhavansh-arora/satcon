@@ -1,0 +1,60 @@
+# SATCON Engineers Pvt. Ltd. — website
+
+Commercial website for **SATCON Engineers Private Limited**, a Pune manufacturer of scaffolding, shuttering and formwork systems (brand established 2007, incorporated 26 April 2024).
+
+Plain static site: no framework, no build step needed to host it. GitHub Pages serves the repo root.
+
+## Pages
+
+| Page | What's on it |
+|---|---|
+| `index.html` | Interactive tower-crane hero (steer the trolley, lower slab panels to build the tower), scroll-built cuplock tower in six steps, product bento, quick slab estimator, stacking process cards, applications, why SATCON |
+| `products.html` | 8 product families with filter + search, a details drawer with typical specifications, a "quote list", and a two-question system finder |
+| `estimator.html` | Material estimator (props / cuplock / jacks / plates from slab size and height) and a 3-step quote form that autosaves and pulls in the quote list and estimate |
+| `about.html` | Story, a horizontal milestone timeline carried by a crane trolley, values, corporate information (CIN etc.) |
+| `contact.html` | Call / visit / company cards, quick enquiry form, map, FAQ |
+| `404.html` | Not-found page |
+
+## Logo
+
+`assets/img/`:
+- `satcon-logo.svg`: horizontal lockup for dark backgrounds
+- `satcon-logo-light.svg`: horizontal lockup for light backgrounds
+- `satcon-logo-stacked.svg`: stacked lockup with "Since 2007"
+- `favicon.svg`, `apple-touch-icon.png`, `og.png` (social share image)
+
+The mark is a rectilinear **S built from scaffold standards and ledgers**, with safety-yellow cuplock nodes at each joint and a brace in the lower bay. All text in the logo files is outlined (no font needed).
+
+## Editing
+
+- Content lives in `src/`: pages in `src/pages/`, shared header/footer in `src/partials/`, company details and the product catalogue in `src/site.json`, product line drawings in `src/draw.mjs`.
+- After editing, run `node build.mjs`. It writes the `.html` files, `sitemap.xml` and `robots.txt` to the repo root.
+- Styles: `assets/css/main.css` (design tokens at the top). Scripts: `assets/js/site.js` (motion, page transitions), `crane.js` (hero crane), `tools.js` (estimators, catalogue, forms).
+- GSAP, ScrollTrigger and Lenis are in `assets/vendor/`. Fonts are self-hosted in `assets/fonts/`.
+
+### Connecting the forms
+
+In `src/site.json`:
+- `formEndpoint`: a URL that accepts a JSON POST (Formspree, a CRM webhook, Google Apps Script…). When set, enquiries post there.
+- `whatsapp`: a WhatsApp number (digits, with country code). When set and there is no endpoint, forms open WhatsApp with the enquiry filled in.
+- `email`: when set, it appears on the site, and forms fall back to opening a pre-filled email.
+
+With all three empty (the current state), a submitted form shows the enquiry summary with **Copy** and **Call** buttons. Nothing is sent anywhere. Each enquiry is tagged Hot / Warm / Nurture from its timeline and carries its traffic source.
+
+## Content for the client to confirm
+
+Registry details were taken from public company-data listings (Tracxn, InstaFinancials, IndiaFilings) that cite MCA records:
+- Name SATCON ENGINEERS PRIVATE LIMITED · CIN U25119PN2024PTC230458 · incorporated 26 April 2024 · RoC Pune
+- Registered office: Sr. No. 74/2, Sant Nagar, Lohegaon–Wagholi Road, Pune 411047
+- Activity shown as NIC 25119 (structural metal products), inferred from the CIN
+
+Please confirm or supply:
+1. **Phone**: `+91 80457 38305` is the number on SATCON's IndiaMART listing (likely an IndiaMART forwarding number). Replace it with the direct sales number.
+2. **Email and WhatsApp**: not found publicly, so they are left empty. Add them in `site.json`.
+3. **Business hours**: "Mon – Sat · 9:30 am – 6:30 pm" is a placeholder.
+4. **Reply promise**: "We reply to every enquiry within one working day" is drafted.
+5. **Product specifications** are typical industry sizes (e.g. 48.3 mm cuplock tube, 600×600 plates, 2.0–4.0 m props), labelled "typical" on the site. Replace them with SATCON's actual sizes and finishes.
+6. **Manufacturing location**: the site says components are fabricated at the Pune unit on Lohegaon–Wagholi Road (the registered office). Confirm this is also the works.
+7. **GSTIN**: the GST number on IndiaMART appears to belong to the earlier proprietorship, so it is not shown. Add the company's GSTIN if wanted.
+8. **Directors / team, photos, client logos, projects, testimonials and certifications**: none were invented. Send real ones to add a projects page and a proof section.
+9. **Domain**: `siteUrl` in `site.json` (used for canonical links, the sitemap and the share image) is set to `https://satcon.codebunny.net`. Change it to the final domain.

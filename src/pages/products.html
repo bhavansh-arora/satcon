@@ -1,0 +1,80 @@
+<!--meta {"title":"Products — Cuplock, H-Frames, Props, Shuttering Plates & Formwork | SATCON Engineers","desc":"Browse SATCON's range: cuplock scaffolding, heavy-duty H-frames, adjustable telescopic props, shuttering plates, column formwork, staging, jacks and accessories. Manufactured in Pune.","nav":"products","label":"Products"} -->
+<section class="phero" data-theme="dark">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <p class="eyebrow">Products · 8 families</p>
+    <h1 class="h1 split">Steel for every stage of the <em>pour.</em></h1>
+    <p class="lead">Scaffolding, shuttering, formwork and the parts in between. Tap any product for typical specifications, then add it to your quote list.</p>
+  </div>
+  <svg class="phero-hook" viewBox="0 0 120 400" aria-hidden="true"><path d="M60 0V300" stroke="#c9d3dd" stroke-width="2"/><rect x="44" y="290" width="32" height="22" rx="4" fill="#ffb400"/><path d="M60 312v14a12 12 0 1 1-12 12" stroke="#e9edf1" stroke-width="5" fill="none"/></svg>
+</section>
+
+<section class="sec catalog" data-theme="light">
+  <div class="wrap">
+    <div class="filters" role="toolbar" aria-label="Filter products">
+      <div class="tabs">
+        <button type="button" class="tab is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="tab" data-filter="scaffolding" aria-pressed="false">Scaffolding</button>
+        <button type="button" class="tab" data-filter="shuttering" aria-pressed="false">Shuttering</button>
+        <button type="button" class="tab" data-filter="formwork" aria-pressed="false">Formwork</button>
+        <button type="button" class="tab" data-filter="accessories" aria-pressed="false">Accessories</button>
+      </div>
+      <label class="search"><span class="sr">Search products</span><input type="search" placeholder="Search — e.g. slab, beam, jack" data-search><span class="i-search" aria-hidden="true"></span></label>
+    </div>
+    <div class="pgrid">{{products:cards}}</div>
+    <p class="empty" hidden>No product matches that search. <button type="button" class="link" data-reset>Show everything</button></p>
+  </div>
+</section>
+
+<section class="sec finder" data-theme="dark" aria-labelledby="finder-title">
+  <div class="wrap finder-in">
+    <div>
+      <p class="eyebrow">System finder</p>
+      <h2 class="h2 split" id="finder-title">Not sure which system? <em>Answer two questions.</em></h2>
+      <p class="lead">We'll point you to the right starting system. Our team confirms it against your drawing.</p>
+    </div>
+    <form class="finder-card" data-finder>
+      <fieldset>
+        <legend class="mono">1 · What are you supporting?</legend>
+        <div class="opts">
+          <label><input type="radio" name="what" value="slab" checked><span>Slab</span></label>
+          <label><input type="radio" name="what" value="beam"><span>Beam / heavy load</span></label>
+          <label><input type="radio" name="what" value="column"><span>Column</span></label>
+          <label><input type="radio" name="what" value="access"><span>Façade access</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="f-height">
+        <legend class="mono">2 · Floor-to-soffit height</legend>
+        <div class="opts">
+          <label><input type="radio" name="h" value="low" checked><span>Up to 3.5 m</span></label>
+          <label><input type="radio" name="h" value="mid"><span>3.5 – 6 m</span></label>
+          <label><input type="radio" name="h" value="high"><span>Above 6 m</span></label>
+        </div>
+      </fieldset>
+      <div class="finder-out" aria-live="polite">
+        <div class="finder-art"></div>
+        <div><span class="mono">Start with</span><h3 class="finder-name">—</h3><p class="finder-why"></p>
+        <div class="finder-act"><button type="button" class="btn btn-sm" data-finder-add>Add to quote list</button><button type="button" class="link" data-finder-view>View details</button></div></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="drawer" aria-hidden="true">
+  <div class="drawer-scrim" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="dr-title">
+    <button type="button" class="drawer-x" data-close aria-label="Close details">×</button>
+    <span class="mono dr-cat"></span>
+    <h2 class="h3" id="dr-title"></h2>
+    <div class="dr-art"></div>
+    <p class="dr-desc"></p>
+    <h3 class="mono dr-h">Typical specification</h3>
+    <dl class="dr-specs"></dl>
+    <h3 class="mono dr-h">Used for</h3>
+    <ul class="chips dr-uses"></ul>
+    <p class="fine">Sizes and finishes are made to project requirement — confirm with our team when you enquire.</p>
+    <div class="dr-act"><button type="button" class="btn" data-add>Add to quote list</button><a href="estimator.html#quote" class="btn btn-ghost-dark">Go to quote</a></div>
+  </aside>
+</div>
+<div class="qlist" hidden><a href="estimator.html#quote" class="qlist-btn"><span class="mono">Quote list</span><b class="qlist-n">0</b><span aria-hidden="true">→</span></a></div>
+{{products:data}}

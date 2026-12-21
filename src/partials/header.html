@@ -1,0 +1,34 @@
+<header class="hdr">
+  <div class="hdr-in wrap">
+    <a href="index.html" class="logo" aria-label="SATCON Engineers — home" data-cursor="Home">
+      {{mark}}
+      <span class="logo-word"><b>SATCON</b><span>Engineers Pvt. Ltd.</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="products.html" data-nav="products">Products</a>
+      <a href="estimator.html" data-nav="estimator">Estimator</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="hdr-cta">
+      <a href="tel:{{phoneHref}}" class="hdr-phone mono">{{phone}}</a>
+      <a href="estimator.html#quote" class="btn btn-sm magnetic">Get a quote</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-grid" aria-hidden="true"></div>
+  <nav class="menu-nav" aria-label="Mobile">
+    <a href="index.html" data-nav="home"><i class="mono">01</i>Home</a>
+    <a href="products.html" data-nav="products"><i class="mono">02</i>Products</a>
+    <a href="estimator.html" data-nav="estimator"><i class="mono">03</i>Estimator</a>
+    <a href="about.html" data-nav="about"><i class="mono">04</i>About</a>
+    <a href="contact.html" data-nav="contact"><i class="mono">05</i>Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="tel:{{phoneHref}}" class="btn">Call {{phone}}</a>
+    <p class="mono">{{city}}, {{state}} · Since {{brandSince}}</p>
+  </div>
+</div>

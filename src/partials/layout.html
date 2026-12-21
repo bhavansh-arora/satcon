@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{page.title}}</title>
+<meta name="description" content="{{page.desc}}">
+<link rel="canonical" href="{{page.canonical}}">
+<meta name="theme-color" content="#0b1118">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{page.title}}">
+<meta property="og:description" content="{{page.desc}}">
+<meta property="og:url" content="{{page.canonical}}">
+<meta property="og:image" content="{{siteUrl}}/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/intertight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<script>document.documentElement.classList.replace('no-js','js');try{if(sessionStorage.getItem('satcon-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<script type="application/ld+json">{{schema}}</script>
+</head>
+<body data-page="{{page.nav}}">
+<a class="skip" href="#main">Skip to content</a>
+{{> loader}}
+{{> header}}
+<div id="swap">
+<main id="main" data-title="{{page.title}}" data-pagenav="{{page.nav}}" data-label="{{page.label}}">
+{{body}}
+</main>
+</div>
+{{> footer}}
+<div class="mbar" aria-label="Quick actions">
+  <a href="tel:{{phoneHref}}" class="mbar-call"><span class="i-phone" aria-hidden="true"></span>Call</a>
+  <a href="estimator.html#quote" class="mbar-quote">Get a quote <span aria-hidden="true">→</span></a>
+</div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+{{config}}
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/crane.js" defer></script>
+<script src="assets/js/tools.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

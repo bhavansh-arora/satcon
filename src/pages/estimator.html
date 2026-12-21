@@ -1,0 +1,115 @@
+<!--meta {"title":"Material Estimator & Quote — Scaffolding and Shuttering Quantities | SATCON Engineers","desc":"Work out indicative quantities of props, cuplock verticals, ledgers, jacks and shuttering plates for your slab, then send a quote request to SATCON Engineers, Pune.","nav":"estimator","label":"Estimator"} -->
+<section class="phero" data-theme="dark">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <p class="eyebrow">Estimator · Quote</p>
+    <h1 class="h1 split">Measure the slab. <em>We'll count the steel.</em></h1>
+    <p class="lead">Enter your slab size and height for an indicative bill of materials. Send it with your quote request so our team starts with the numbers, not the questions.</p>
+  </div>
+</section>
+
+<section class="sec est" data-theme="light" aria-labelledby="calc-title">
+  <div class="wrap est-in">
+    <form class="est-form" data-est>
+      <h2 class="h3" id="calc-title">Your slab</h2>
+      <div class="field-row">
+        <label class="field"><span>Length (m)</span><input type="number" name="L" min="1" max="200" step="0.5" value="20" inputmode="decimal"></label>
+        <label class="field"><span>Width (m)</span><input type="number" name="W" min="1" max="200" step="0.5" value="12" inputmode="decimal"></label>
+      </div>
+      <label class="field"><span>Floor-to-soffit height <output data-hout>3.2</output> m</span><input type="range" name="H" min="2" max="12" step="0.1" value="3.2"></label>
+      <fieldset class="field"><legend>Support system</legend>
+        <div class="opts">
+          <label><input type="radio" name="sys" value="auto" checked><span>Recommend for me</span></label>
+          <label><input type="radio" name="sys" value="props"><span>Telescopic props</span></label>
+          <label><input type="radio" name="sys" value="cuplock"><span>Cuplock staging</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field"><legend>Shuttering plate size</legend>
+        <div class="opts">
+          <label><input type="radio" name="plate" value="0.36" checked><span>600×600</span></label>
+          <label><input type="radio" name="plate" value="0.54"><span>900×600</span></label>
+          <label><input type="radio" name="plate" value="0.72"><span>1200×600</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span>Sets required (slabs cast at the same time)</span><input type="number" name="sets" min="1" max="10" step="1" value="1" inputmode="numeric"></label>
+    </form>
+    <div class="bom" aria-live="polite">
+      <div class="bom-head"><span class="mono">Indicative bill of materials</span><b class="bom-area">240 m²</b></div>
+      <div class="bom-sys"></div>
+      <table class="bom-table"><thead><tr><th>Item</th><th>Size</th><th>Qty</th></tr></thead><tbody></tbody></table>
+      <button type="button" class="btn magnetic" data-bom-use>Send this with my quote <span aria-hidden="true">↓</span></button>
+      <p class="fine">Indicative only: props on a 1.2 m grid, cuplock on 1.5 m bays with ledgers at about 2 m lifts, plus 10% spare. Final quantities depend on slab thickness, beams and your drawing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec quote" id="quote" data-theme="dark" aria-labelledby="q-title">
+  <div class="wrap quote-in">
+    <div class="quote-side">
+      <p class="eyebrow">Request a quote</p>
+      <h2 class="h2 split" id="q-title">Three short steps. <em>One clear quotation.</em></h2>
+      <p class="lead">{{replyPromise}}</p>
+      <ul class="quote-points"><li>Your answers save as you go</li><li>Products from your quote list come along</li><li>Prefer to talk? <a href="tel:{{phoneHref}}">{{phone}}</a></li></ul>
+    </div>
+    <form class="qform" data-quote novalidate>
+      <ol class="q-prog" aria-hidden="true"><li class="is-on"><span>1</span>Needs</li><li><span>2</span>Project</li><li><span>3</span>Contact</li></ol>
+      <div class="q-step is-on" data-step="1">
+        <fieldset class="field"><legend>What do you need? <em>(choose any)</em></legend>
+          <div class="checks">
+            <label><input type="checkbox" name="products" value="Cuplock Scaffolding System"><span>Cuplock scaffolding</span></label>
+            <label><input type="checkbox" name="products" value="Heavy-Duty H-Frame Scaffolding"><span>H-frames</span></label>
+            <label><input type="checkbox" name="products" value="Adjustable Telescopic Props"><span>Telescopic props</span></label>
+            <label><input type="checkbox" name="products" value="Floor Form & Shuttering Plates"><span>Shuttering plates</span></label>
+            <label><input type="checkbox" name="products" value="Column Formwork"><span>Column formwork</span></label>
+            <label><input type="checkbox" name="products" value="Staging Arrangements"><span>Staging arrangement</span></label>
+            <label><input type="checkbox" name="products" value="Base Jacks & U-Head Jacks"><span>Base / U-jacks</span></label>
+            <label><input type="checkbox" name="products" value="Scaffolding Accessories"><span>Accessories</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span>Quantities or estimate <em>(optional)</em></span><textarea name="bom" rows="4" placeholder="e.g. 400 props 2.2–4.0 m, 600 plates 600×600 — or use the estimator above"></textarea></label>
+        <div class="q-nav"><span></span><button type="button" class="btn" data-next>Next: project <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="q-step" data-step="2" hidden>
+        <fieldset class="field"><legend>Project type</legend>
+          <div class="opts">
+            <label><input type="radio" name="ptype" value="Residential"><span>Residential</span></label>
+            <label><input type="radio" name="ptype" value="Commercial"><span>Commercial</span></label>
+            <label><input type="radio" name="ptype" value="Infrastructure"><span>Infrastructure</span></label>
+            <label><input type="radio" name="ptype" value="Industrial"><span>Industrial</span></label>
+            <label><input type="radio" name="ptype" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span>Site location (city / area)</span><input type="text" name="site" autocomplete="address-level2" placeholder="e.g. Hinjewadi, Pune"></label>
+        <fieldset class="field"><legend>When do you need the material?</legend>
+          <div class="opts">
+            <label><input type="radio" name="when" value="This week"><span>This week</span></label>
+            <label><input type="radio" name="when" value="Within a month"><span>Within a month</span></label>
+            <label><input type="radio" name="when" value="1–3 months"><span>1–3 months</span></label>
+            <label><input type="radio" name="when" value="Just pricing"><span>Just pricing</span></label>
+          </div>
+        </fieldset>
+        <div class="q-nav"><button type="button" class="btn btn-ghost" data-prev>← Back</button><button type="button" class="btn" data-next>Next: contact <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="q-step" data-step="3" hidden>
+        <div class="field-row">
+          <label class="field"><span>Your name *</span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="field"><span>Company</span><input type="text" name="company" autocomplete="organization"></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>Mobile *</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required pattern="[0-9+\s\-]{8,}"></label>
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+        </div>
+        <label class="field"><span>Anything else?</span><textarea name="msg" rows="3" placeholder="Drawings available, slab thickness, delivery constraints…"></textarea></label>
+        <p class="q-err" role="alert" hidden>Please add your name and a mobile number we can call.</p>
+        <div class="q-nav"><button type="button" class="btn btn-ghost" data-prev>← Back</button><button type="submit" class="btn magnetic">Send enquiry <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="q-done" hidden>
+        <div class="q-done-ico" aria-hidden="true">{{mark:plain}}</div>
+        <h3 class="h3">Enquiry ready.</h3>
+        <p class="q-done-msg"></p>
+        <pre class="q-summary"></pre>
+        <div class="q-nav"><button type="button" class="btn btn-ghost" data-copy>Copy enquiry</button><a href="tel:{{phoneHref}}" class="btn">Call {{phone}}</a></div>
+      </div>
+    </form>
+  </div>
+</section>

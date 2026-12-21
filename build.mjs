@@ -1,0 +1,102 @@
+// SATCON static site build: src/pages + src/partials → repo root.
+// Usage: node build.mjs
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { drawings, mark } from './src/draw.mjs';
+
+const root = new URL('.', import.meta.url).pathname;
+const src = join(root, 'src');
+const site = JSON.parse(readFileSync(join(src, 'site.json'), 'utf8'));
+const partial = n => readFileSync(join(src, 'partials', n + '.html'), 'utf8');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const addressText = `${site.addressLine1}, ${site.addressLine2}, ${site.city}, ${site.state} ${site.pin}, ${site.country}`;
+
+function productCards() {
+  return site.products.map((p, i) => `
+  <article class="pcard reveal" data-cat="${p.cat}" data-name="${esc((p.name + ' ' + p.tagline + ' ' + p.uses.join(' ')).toLowerCase())}" id="${p.id}">
+    <button class="pcard-hit" type="button" data-product="${p.id}" data-cursor="Details" aria-label="View details: ${esc(p.name)}"></button>
+    <div class="pcard-top"><span class="mono">${String(i + 1).padStart(2, '0')} · ${p.catLabel}</span><span class="pcard-plus" aria-hidden="true"></span></div>
+    <div class="pcard-art">${drawings[p.draw]()}</div>
+    <h3 class="pcard-title">${p.name}</h3>
+    <p class="pcard-tag">${p.tagline}</p>
+    <ul class="chips">${p.uses.map(u => `<li>${u}</li>`).join('')}</ul>
+  </article>`).join('');
+}
+
+function productBento() {
+  const pick = ['cuplock', 'props', 'hframe', 'plates', 'column', 'staging'];
+  return pick.map((id, i) => {
+    const p = site.products.find(x => x.id === id);
+    return `<a class="bento-tile b${i + 1} reveal" href="products.html#${p.id}" data-cursor="View">
+      <span class="mono">${p.catLabel}</span>
+      <div class="bento-art">${drawings[p.draw]()}</div>
+      <h3>${p.name}</h3>
+      <p>${p.tagline}</p>
+      <span class="bento-arrow" aria-hidden="true">↗</span>
+    </a>`;
+  }).join('');
+}
+
+function productData() {
+  const data = site.products.map(p => ({ ...p, svg: drawings[p.draw]() }));
+  return `<script type="application/json" id="product-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
+function render(tpl, page) {
+  let out = tpl;
+  // partials (recursively)
+  for (let i = 0; i < 4; i++) out = out.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => partial(n));
+  // conditionals on site keys
+  out = out.replace(/\{\{#if (\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, k, body) => (site[k] ? body : ''));
+  out = out.replace(/\{\{#unless (\w+)\}\}([\s\S]*?)\{\{\/unless\}\}/g, (_, k, body) => (site[k] ? '' : body));
+  const tokens = {
+    'mark': mark(),
+    'mark:plain': mark({ bg: false }),
+    'products:cards': productCards(),
+    'products:bento': productBento(),
+    'products:data': productData(),
+    'products:options': site.products.map(p => `<option value="${esc(p.name)}">${p.name}</option>`).join(''),
+    'address': addressText,
+    'year': String(new Date().getFullYear()),
+    'config': `<script>window.SATCON=${JSON.stringify({ phone: site.phone, phoneHref: site.phoneHref, whatsapp: site.whatsapp, email: site.email, formEndpoint: site.formEndpoint, replyPromise: site.replyPromise })}</script>`,
+    'schema': JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: site.legalName,
+      alternateName: site.brand,
+      url: site.siteUrl,
+      logo: site.siteUrl + '/assets/img/satcon-logo.svg',
+      foundingDate: site.incorporatedISO,
+      telephone: site.phone,
+      address: { '@type': 'PostalAddress', streetAddress: `${site.addressLine1}, ${site.addressLine2}`, addressLocality: site.city, addressRegion: site.state, postalCode: site.pin, addressCountry: 'IN' },
+      identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: site.cin },
+      description: 'Manufacturer of scaffolding, shuttering and formwork systems in Pune, India. Brand established 2007.'
+    })
+  };
+  out = out.replace(/\{\{draw:(\w+)\}\}/g, (_, d) => drawings[d]());
+  out = out.replace(/\{\{page\.(\w+)\}\}/g, (_, k) => esc(page[k] ?? ''));
+  out = out.replace(/\{\{([\w:]+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : k in site ? esc(site[k]) : m));
+  // nav current state
+  out = out.replace(/data-nav="([\w-]+)"/g, (_, n) => (n === page.nav ? 'aria-current="page"' : ''));
+  return out;
+}
+
+const pages = readdirSync(join(src, 'pages')).filter(f => f.endsWith('.html'));
+const urls = [];
+for (const f of pages) {
+  const raw = readFileSync(join(src, 'pages', f), 'utf8');
+  const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\n?/);
+  const page = m ? JSON.parse(m[1]) : {};
+  page.file = f;
+  page.canonical = site.siteUrl + '/' + (f === 'index.html' ? '' : f);
+  const body = raw.slice(m ? m[0].length : 0);
+  const html = render(partial('layout').replace('{{body}}', body), page);
+  writeFileSync(join(root, f), html);
+  if (!page.noindex) urls.push(page.canonical);
+  console.log('built', f);
+}
+
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
+if (!existsSync(join(root, '.nojekyll'))) writeFileSync(join(root, '.nojekyll'), '');
