@@ -305,6 +305,14 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .stack-art .draw { width: 160px; height: auto; margin-left: auto; }
 
 /* applications */
+.apps-list li.app-art { overflow: hidden; }
+.apps-list li > .app-bg { position: absolute; z-index: 0; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .2; -webkit-mask-image: linear-gradient(to right, transparent, #000 70%); mask-image: linear-gradient(to right, transparent, #000 70%); transition: opacity .4s; pointer-events: none; }
+@media (hover: hover) { .apps-list li.app-art:hover .app-bg { opacity: .1; } }
+.values { overflow: hidden; }
+.values > .wrap { position: relative; z-index: 1; }
+.sec-art { position: absolute; z-index: 0; top: 0; right: 0; width: min(55vw, 760px); height: 100%; object-fit: cover; opacity: .16; -webkit-mask-image: linear-gradient(to right, transparent, #000 60%); mask-image: linear-gradient(to right, transparent, #000 60%); pointer-events: none; }
+.wk-small .wk-hit { background: #fff; padding: 20px; }
+.wk-small .wk-hit img { margin: 0 auto; }
 .apps-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-d); }
 .apps-list li { display: grid; grid-template-columns: 60px 1fr 1fr; gap: var(--s6); align-items: center; padding: clamp(22px, 3vw, 36px) 0; border-bottom: 1px solid var(--line-d); position: relative; transition: padding .4s var(--ease), color .3s; }
 .apps-list li::before { content: ""; position: absolute; inset: 0; background: var(--safety); transform: scaleY(0); transform-origin: bottom; transition: transform .45s var(--ease); z-index: 0; }

@@ -50,6 +50,16 @@
   "big": 960
  },
  {
+  "id": "precast-modular-tower",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Precast modular tower",
+  "desc": "Blue props bracing precast wall units as a modular high-rise goes up.",
+  "w": 983,
+  "h": 654,
+  "big": 983
+ },
+ {
   "id": "props-stack",
   "cat": "products",
   "catLabel": "Products & stock",
@@ -78,6 +88,16 @@
   "w": 1600,
   "h": 1030,
   "big": 1600
+ },
+ {
+  "id": "prop-nut-hammer",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "Releasing a prop nut",
+  "desc": "A hammer tap on the prop-nut handle releases the load when striking formwork.",
+  "w": 280,
+  "h": 316,
+  "big": 280
  },
  {
   "id": "wall-formwork-props",
@@ -118,6 +138,16 @@
   "w": 763,
   "h": 1080,
   "big": 763
+ },
+ {
+  "id": "module-lift",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Module lift on a modular tower",
+  "desc": "A tower crane sets a volumetric module in place, with access scaffolding around the upper floors.",
+  "w": 706,
+  "h": 680,
+  "big": 706
  },
  {
   "id": "slab-spans",
@@ -180,6 +210,16 @@
   "big": 640
  },
  {
+  "id": "thread-rolling",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "Rolled thread, Tr 60 × 9",
+  "desc": "A trapezoidal thread being rolled for a prop sleeve.",
+  "w": 300,
+  "h": 386,
+  "big": 300
+ },
+ {
   "id": "wall-formwork-run",
   "cat": "formwork",
   "catLabel": "Formwork",
@@ -218,6 +258,16 @@
   "w": 1600,
   "h": 1200,
   "big": 1600
+ },
+ {
+  "id": "g-pin",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "G-pin",
+  "desc": "Spring-steel G-pin that locks the inner tube of a telescopic prop at the set height.",
+  "w": 250,
+  "h": 250,
+  "big": 250
  },
  {
   "id": "slab-table-props",

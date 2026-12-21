@@ -11,10 +11,10 @@ const partial = n => readFileSync(join(src, 'partials', n + '.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const work = JSON.parse(readFileSync(join(src, 'work.json'), 'utf8'));
-const workImg = (w, sizes, eager) => `<img src="assets/img/work/${w.id}-800.webp" srcset="assets/img/work/${w.id}-800.webp ${Math.min(800, w.w)}w, assets/img/work/${w.id}-1600.webp ${w.big}w" sizes="${sizes}" width="${w.w}" height="${w.h}" ${eager ? '' : 'loading="lazy" '}decoding="async" alt="${esc(w.title + ' — ' + w.desc)}">`;
+const workImg = (w, sizes, eager) => `<img ${w.w < 500 ? `style="max-width:${w.w}px" ` : ''}src="assets/img/work/${w.id}-800.webp" srcset="assets/img/work/${w.id}-800.webp ${Math.min(800, w.w)}w, assets/img/work/${w.id}-1600.webp ${w.big}w" sizes="${sizes}" width="${w.w}" height="${w.h}" ${eager ? '' : 'loading="lazy" '}decoding="async" alt="${esc(w.title + ' — ' + w.desc)}">`;
 function workGrid() {
   return work.map((w, i) => `
-  <figure class="wk reveal" data-cat="${w.cat}">
+  <figure class="wk reveal${w.w < 500 ? ' wk-small' : ''}" data-cat="${w.cat}">
     <button type="button" class="wk-hit" data-work="${i}" data-full="assets/img/work/${w.id}-1600.webp" data-title="${esc(w.title)}" data-desc="${esc(w.desc)}" data-cat-label="${esc(w.catLabel)}" data-cursor="View" aria-label="Open photo: ${esc(w.title)}">${workImg(w, '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw', i < 3)}<span class="wk-zoom" aria-hidden="true"></span></button>
     <figcaption><span class="mono">${String(i + 1).padStart(2, '0')} · ${w.catLabel}</span><b>${w.title}</b></figcaption>
   </figure>`).join('');
