@@ -41,7 +41,7 @@ In `src/site.json`:
 - `whatsapp`: a WhatsApp number (digits, with country code). When set and there is no endpoint, forms open WhatsApp with the enquiry filled in.
 - `email`: when set, it appears on the site, and forms fall back to opening a pre-filled email.
 
-With all three empty (the current state), a submitted form shows the enquiry summary with **Copy** and **Call** buttons. Nothing is sent anywhere. Each enquiry is tagged Hot / Warm / Nurture from its timeline and carries its traffic source.
+`whatsapp` is now set to the number on the business card (+91 96118 65590) and there is no endpoint, so the quote form and the quick enquiry open WhatsApp with the enquiry filled in. With all three empty, a submitted form shows the enquiry summary with **Copy** and **Call** buttons. Each enquiry is tagged Hot / Warm / Nurture from its timeline and carries its traffic source.
 
 ## Content for the client to confirm
 
@@ -50,13 +50,16 @@ Registry details were taken from public company-data listings (Tracxn, InstaFina
 - Registered office: Sr. No. 74/2, Sant Nagar, Lohegaon–Wagholi Road, Pune 411047
 - Activity shown as NIC 25119 (structural metal products), inferred from the CIN
 
+Contact details come from the company's business card: Avinash Kolaki, +91 96118 65590 (used as the main and WhatsApp number), +91 83085 52515, office +91 20 2668 2715, fax +91 20 2668 9893, satconpune@gmail.com, marketing@satcon.co.in, SATCON House, 74/2, Lane No. 1, Sant Nagar, next to Pune Airport, Lohagaon, Pune 411047. The About page lists SATCON House as the head office and the MCA address above as the registered office.
+
+Photos: `assets/img/photos/` holds the head office (SATCON House) and the manufacturing unit, supplied by the client and converted to WebP. The factory's address is not on the card, so the site gives none.
+
 Please confirm or supply:
-1. **Phone**: `+91 80457 38305` is the number on SATCON's IndiaMART listing (likely an IndiaMART forwarding number). Replace it with the direct sales number.
-2. **Email and WhatsApp**: not found publicly, so they are left empty. Add them in `site.json`.
-3. **Business hours**: "Mon – Sat · 9:30 am – 6:30 pm" is a placeholder.
-4. **Reply promise**: "We reply to every enquiry within one working day" is drafted.
-5. **Product specifications** are typical industry sizes (e.g. 48.3 mm cuplock tube, 600×600 plates, 2.0–4.0 m props), labelled "typical" on the site. Replace them with SATCON's actual sizes and finishes.
-6. **Manufacturing location**: the site says components are fabricated at the Pune unit on Lohegaon–Wagholi Road (the registered office). Confirm this is also the works.
-7. **GSTIN**: the GST number on IndiaMART appears to belong to the earlier proprietorship, so it is not shown. Add the company's GSTIN if wanted.
-8. **Directors / team, photos, client logos, projects, testimonials and certifications**: none were invented. Send real ones to add a projects page and a proof section.
-9. **Domain**: `siteUrl` in `site.json` (used for canonical links, the sitemap and the share image) is set to `https://satcon.codebunny.net`. Change it to the final domain.
+1. **WhatsApp**: confirm +91 96118 65590 is on WhatsApp, since all enquiries go there. Otherwise change `whatsapp` in `site.json`.
+2. **Business hours**: "Mon – Sat · 9:30 am – 6:30 pm" is a placeholder.
+3. **Reply promise**: "We reply to every enquiry within one working day" is drafted.
+4. **Product specifications** are typical industry sizes (e.g. 48.3 mm cuplock tube, 600×600 plates, 2.0–4.0 m props), labelled "typical" on the site. Replace them with SATCON's actual sizes and finishes.
+5. **Manufacturing unit**: share its location if it should appear on the site and map.
+6. **GSTIN**: the GST number on IndiaMART appears to belong to the earlier proprietorship, so it is not shown. Add the company's GSTIN if wanted.
+7. **Directors / team, client logos, projects, testimonials and certifications**: none were invented. Send real ones to add a projects page and a proof section.
+8. **Domain**: `siteUrl` in `site.json` (used for canonical links, the sitemap and the share image) is now `https://www.satcon.co.in`, the domain on the card. The preview still runs at `https://satcon.codebunny.net`.

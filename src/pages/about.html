@@ -9,6 +9,13 @@
   <div class="ahero-year" aria-hidden="true">2007</div>
 </section>
 
+<section class="sec places-sec places-dark" data-theme="dark" aria-labelledby="pl-title">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Our base</p><h2 class="h2 split" id="pl-title">Our office. Our factory. <em>One standard.</em></h2></div></div>
+    {{> places}}
+  </div>
+</section>
+
 <section class="timeline" data-theme="light" aria-labelledby="tl-title">
   <div class="tl-pin">
     <div class="wrap tl-head"><p class="eyebrow">Our journey</p><h2 class="h2" id="tl-title">Milestones, <em>hoisted into place.</em></h2></div>
@@ -51,7 +58,8 @@
       <div><dt>Company class</dt><dd>{{companyClass}}</dd></div>
       <div><dt>Principal activity</dt><dd>{{activity}}</dd></div>
       <div><dt>Financial years completed</dt><dd>{{fyCompleted}} (FY 2024–25, FY 2025–26)</dd></div>
-      <div><dt>Registered office</dt><dd>{{address}}</dd></div>
+      <div><dt>Head office</dt><dd>{{address}}</dd></div>
+      <div><dt>Registered office (MCA record)</dt><dd>{{regAddress}}</dd></div>
     </dl>
   </div>
 </section>

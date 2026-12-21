@@ -1,4 +1,4 @@
-<!--meta {"title":"Contact SATCON Engineers — Lohegaon–Wagholi Road, Pune","desc":"Call, visit or send an enquiry to SATCON Engineers Pvt. Ltd., Sr. No. 74/2, Sant Nagar, Lohegaon–Wagholi Road, Pune 411047. Scaffolding, shuttering and formwork manufacturer.","nav":"contact","label":"Contact"} -->
+<!--meta {"title":"Contact SATCON Engineers — SATCON House, Lohagaon, Pune","desc":"Call +91 96118 65590, WhatsApp or visit SATCON House, 74/2, Lane No. 1, Sant Nagar, next to Pune Airport, Lohagaon, Pune 411047. Scaffolding, shuttering and formwork manufacturer.","nav":"contact","label":"Contact"} -->
 <section class="phero" data-theme="dark">
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap phero-in">
@@ -9,29 +9,37 @@
 </section>
 
 <section class="sec contact" data-theme="light">
-  <div class="wrap contact-in">
+  <div class="wrap">
     <div class="c-cards">
-      <a class="c-card reveal" href="tel:{{phoneHref}}" data-cursor="Call"><span class="mono">Call</span><b>{{phone}}</b><p>{{hours}}</p></a>
-      {{#if email}}<a class="c-card reveal" href="mailto:{{email}}" data-cursor="Email"><span class="mono">Email</span><b>{{email}}</b><p>Drawings and BOQs welcome</p></a>{{/if}}
-      <a class="c-card reveal" href="https://www.google.com/maps/search/?api=1&amp;query={{mapQuery}}" target="_blank" rel="noopener" data-cursor="Map"><span class="mono">Visit</span><b>{{addressLine1}}, {{addressLine2}}</b><p>{{city}}, {{state}} {{pin}}</p></a>
+      <a class="c-card reveal" href="tel:{{phoneHref}}" data-cursor="Call"><span class="mono">Call · {{contactPerson}}</span><b>{{phone}}</b><p>{{hours}}</p></a>
+      <a class="c-card c-wa reveal" href="https://wa.me/{{whatsapp}}?text=Hello%20SATCON%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" data-cursor="Chat"><span class="mono">WhatsApp</span><b>Chat with us</b><p>Drawings, BOQs and site photos welcome</p></a>
+      <a class="c-card reveal" href="tel:{{landlineHref}}" data-cursor="Call"><span class="mono">Office</span><b>{{landline}}</b><p>Also {{phone2}} · Fax {{fax}}</p></a>
+      <div class="c-card c-mail reveal"><span class="mono">Email</span><a href="mailto:{{email}}"><b>{{email}}</b></a><p>Marketing: <a href="mailto:{{email2}}">{{email2}}</a></p></div>
+      <a class="c-card reveal" href="https://www.google.com/maps/search/?api=1&amp;query={{mapQuery}}" target="_blank" rel="noopener" data-cursor="Map"><span class="mono">Visit · {{hqName}}</span><b>Next to Pune Airport</b><p>{{addressLine1}}, Lohagaon, {{city}} {{pin}}</p></a>
       <a class="c-card reveal" href="about.html" data-cursor="About"><span class="mono">Registered company</span><b>{{shortLegal}}</b><p>CIN {{cin}} · since {{brandSince}}</p></a>
     </div>
-    <form class="cform reveal" data-contact novalidate>
-      <h2 class="h3">Quick enquiry</h2>
-      <div class="field-row">
-        <label class="field"><span>Name *</span><input type="text" name="name" autocomplete="name" required></label>
-        <label class="field"><span>Mobile *</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
-      </div>
-      <label class="field"><span>Interested in</span><select name="product"><option value="">Choose a product (optional)</option>{{products:options}}</select></label>
-      <label class="field"><span>Message</span><textarea name="msg" rows="4" placeholder="Tell us about your site and what you need"></textarea></label>
-      <p class="q-err" role="alert" hidden>Please add your name and a mobile number.</p>
-      <button type="submit" class="btn magnetic">Send enquiry <span aria-hidden="true">→</span></button>
-      <p class="c-done" role="status" hidden></p>
-    </form>
+    <div class="contact-in">
+      <form class="cform reveal" data-contact novalidate>
+        <h2 class="h3">Quick enquiry</h2>
+        <div class="field-row">
+          <label class="field"><span>Name *</span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="field"><span>Mobile *</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <label class="field"><span>Interested in</span><select name="product"><option value="">Choose a product (optional)</option>{{products:options}}</select></label>
+        <label class="field"><span>Message</span><textarea name="msg" rows="4" placeholder="Tell us about your site and what you need"></textarea></label>
+        <p class="q-err" role="alert" hidden>Please add your name and a mobile number.</p>
+        <button type="submit" class="btn magnetic">Send enquiry <span aria-hidden="true">→</span></button>
+        <p class="c-done" role="status" hidden></p>
+      </form>
+      <figure class="place place-office c-office reveal">
+        <div class="place-img"><img src="assets/img/photos/satcon-house-1084.webp" srcset="assets/img/photos/satcon-house-600.webp 600w, assets/img/photos/satcon-house-1084.webp 1084w" sizes="(max-width: 900px) 100vw, 52vw" width="1084" height="928" loading="lazy" decoding="async" alt="SATCON House, the head office of SATCON Engineers in Lohagaon, Pune"></div>
+        <figcaption><span class="mono">Head office</span><b>{{hqName}}</b><p>{{addressLine1}}, {{addressLine2}}, {{city}}, {{state}} {{pin}}</p></figcaption>
+      </figure>
+    </div>
   </div>
   <div class="wrap map-wrap reveal">
-    <iframe class="map" title="Map: SATCON Engineers, Lohegaon–Wagholi Road, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{mapQuery}}&amp;output=embed"></iframe>
-    <div class="map-pin"><span class="mono">Registered office</span><b>{{shortLegal}}</b><p>{{address}}</p></div>
+    <iframe class="map" title="Map: SATCON House, Lohagaon, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{mapQuery}}&amp;output=embed"></iframe>
+    <div class="map-pin"><span class="mono">Find us</span><b>{{hqName}}</b><p>{{address}}</p></div>
   </div>
 </section>
 

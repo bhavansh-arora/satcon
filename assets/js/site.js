@@ -238,6 +238,13 @@
       destroyers.push(() => { tw.scrollTrigger?.kill(); tw.kill(); });
     });
 
+    // photo parallax inside their frames
+    root.querySelectorAll('.place-img img').forEach(img => {
+      if (reduce) return;
+      const tw = gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+      destroyers.push(() => { tw.scrollTrigger?.kill(); tw.kill(); gsap.set(img, { clearProps: 'all' }); });
+    });
+
     requestAnimationFrame(() => ScrollTrigger.refresh());
   }
 

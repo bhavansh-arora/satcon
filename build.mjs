@@ -10,7 +10,7 @@ const site = JSON.parse(readFileSync(join(src, 'site.json'), 'utf8'));
 const partial = n => readFileSync(join(src, 'partials', n + '.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const addressText = `${site.addressLine1}, ${site.addressLine2}, ${site.city}, ${site.state} ${site.pin}, ${site.country}`;
+const addressText = `${site.hqName}, ${site.addressLine1}, ${site.addressLine2}, ${site.city}, ${site.state} ${site.pin}, ${site.country}`;
 
 function productCards() {
   return site.products.map((p, i) => `
@@ -70,9 +70,13 @@ function render(tpl, page) {
       url: site.siteUrl,
       logo: site.siteUrl + '/assets/img/satcon-logo.svg',
       foundingDate: site.incorporatedISO,
-      telephone: site.phone,
-      address: { '@type': 'PostalAddress', streetAddress: `${site.addressLine1}, ${site.addressLine2}`, addressLocality: site.city, addressRegion: site.state, postalCode: site.pin, addressCountry: 'IN' },
+      telephone: site.landline,
+      faxNumber: site.fax,
+      email: site.email,
+      contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', name: site.contactPerson, telephone: site.phone, email: site.email2, areaServed: 'IN', availableLanguage: ['en', 'hi', 'mr'] }],
+      address: { '@type': 'PostalAddress', streetAddress: `${site.hqName}, ${site.addressLine1}, ${site.addressLine2}`, addressLocality: site.city, addressRegion: site.state, postalCode: site.pin, addressCountry: 'IN' },
       identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: site.cin },
+      image: site.siteUrl + '/assets/img/photos/satcon-house-1084.webp',
       description: 'Manufacturer of scaffolding, shuttering and formwork systems in Pune, India. Brand established 2007.'
     })
   };
