@@ -54,7 +54,7 @@ Contact details come from the company's business card: Avinash Kolaki, +91 96118
 
 Photos: `assets/img/photos/` holds the head office (SATCON House) and the manufacturing unit, supplied by the client and converted to WebP. The factory's address is not on the card, so the site gives none.
 
-Work gallery: `gallery.html` shows 24 photos supplied by the client: executed work plus products and stock (duplicates, a blurry shot, and images that look like other companies' catalogue or press photos were left out). Camera watermarks and date stamps were cropped off. Photos and their titles, captions and categories live in `src/work.json`, and the images are in `assets/img/work/` (800 px and 1600 px WebP). To add a photo, save both sizes there and add an entry to `work.json`. The captions describe what each photo shows; project names, clients and locations were not given, so none are stated.
+Work gallery: `gallery.html` shows 25 photos supplied by the client: executed work plus products and stock (duplicates, a blurry shot, and images that look like other companies' catalogue or press photos were left out). Camera watermarks and date stamps were cropped off. Photos and their titles, captions and categories live in `src/work.json`, and the images are in `assets/img/work/` (800 px and 1600 px WebP). To add a photo, save both sizes there and add an entry to `work.json`. The captions describe what each photo shows; project names, clients and locations were not given, so none are stated.
 
 Please confirm or supply:
 1. **WhatsApp**: confirm +91 96118 65590 is on WhatsApp, since all enquiries go there. Otherwise change `whatsapp` in `site.json`.

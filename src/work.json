@@ -190,6 +190,16 @@
   "big": 1356
  },
  {
+  "id": "props-bundles",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "Prop bundles on site",
+  "desc": "Telescopic props with base plates, threaded sleeves, prop nuts and G-pins, bundled and delivered to site.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
   "id": "screw-jacks",
   "cat": "products",
   "catLabel": "Products & stock",
