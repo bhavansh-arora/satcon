@@ -10,24 +10,54 @@
   "big": 1356
  },
  {
-  "id": "circular-pier-trial",
+  "id": "segment-mould",
   "cat": "formwork",
   "catLabel": "Formwork",
-  "title": "Circular pier formwork, full height",
-  "desc": "Stacked round shutters with access frames for a stage-by-stage trial fit.",
-  "w": 763,
-  "h": 1080,
-  "big": 763
+  "title": "Box-girder segment mould",
+  "desc": "Steel mould for a precast box-girder segment, set on its adjustable base frame.",
+  "w": 1600,
+  "h": 900,
+  "big": 1600
  },
  {
-  "id": "rectangular-pier-formwork",
+  "id": "building-staging",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Slab staging on a high-rise",
+  "desc": "Scaffold staging carrying slab and beam formwork floors above ground.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "cuplock-tanks",
+  "cat": "industrial",
+  "catLabel": "Industrial & shipyard",
+  "title": "Cuplock towers around storage tanks",
+  "desc": "Cuplock access scaffolds around two large tanks, with verticals and ledgers stacked ready for the next lift.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "column-formwork",
   "cat": "formwork",
   "catLabel": "Formwork",
-  "title": "Rectangular pier formwork",
-  "desc": "Heavy stiffened steel panels for a rounded-rectangular pier, being checked before dispatch.",
-  "w": 763,
-  "h": 1290,
-  "big": 763
+  "title": "Column formwork",
+  "desc": "Steel-framed column box with plywood face and tie-rod clamps.",
+  "w": 960,
+  "h": 1280,
+  "big": 960
+ },
+ {
+  "id": "props-stack",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "Telescopic props, ready for dispatch",
+  "desc": "Blue-painted props with drilled base plates, bundled and stacked in the yard.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
  },
  {
   "id": "pier-cap-formwork",
@@ -40,13 +70,13 @@
   "big": 1600
  },
  {
-  "id": "segment-mould",
-  "cat": "formwork",
-  "catLabel": "Formwork",
-  "title": "Box-girder segment mould",
-  "desc": "Steel mould for a precast box-girder segment, set on its adjustable base frame.",
+  "id": "slab-formwork-2007",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Slab and beam formwork, 2007",
+  "desc": "Telescopic props and steel slab spans carrying timber-and-ply beam and slab formwork.",
   "w": 1600,
-  "h": 900,
+  "h": 1030,
   "big": 1600
  },
  {
@@ -60,44 +90,14 @@
   "big": 1356
  },
  {
-  "id": "wall-formwork-run",
-  "cat": "formwork",
-  "catLabel": "Formwork",
-  "title": "Wall formwork, full run",
-  "desc": "Panels and props lined up for inspection on the shop floor.",
-  "w": 1356,
-  "h": 540,
-  "big": 1356
- },
- {
-  "id": "column-formwork",
-  "cat": "formwork",
-  "catLabel": "Formwork",
-  "title": "Column formwork",
-  "desc": "Steel-framed column box with plywood face and tie-rod clamps.",
-  "w": 960,
-  "h": 1280,
-  "big": 960
- },
- {
-  "id": "pier-on-site",
-  "cat": "site",
-  "catLabel": "On site",
-  "title": "Pier formwork on site",
-  "desc": "A pier lift in progress, with SATCON access towers around the shutter.",
-  "w": 864,
-  "h": 1152,
-  "big": 864
- },
- {
-  "id": "building-staging",
-  "cat": "site",
-  "catLabel": "On site",
-  "title": "Slab staging on a high-rise",
-  "desc": "Scaffold staging carrying slab and beam formwork floors above ground.",
-  "w": 1600,
-  "h": 1200,
-  "big": 1600
+  "id": "u-head-jack",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "U-head jack",
+  "desc": "Adjustable U-head jack with a heavy-duty wing nut, for carrying bearers on top of staging.",
+  "w": 500,
+  "h": 500,
+  "big": 500
  },
  {
   "id": "shipyard-bow",
@@ -110,6 +110,56 @@
   "big": 1600
  },
  {
+  "id": "circular-pier-trial",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Circular pier formwork, full height",
+  "desc": "Stacked round shutters with access frames for a stage-by-stage trial fit.",
+  "w": 763,
+  "h": 1080,
+  "big": 763
+ },
+ {
+  "id": "slab-spans",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "Slab spans, freshly painted",
+  "desc": "Steel truss slab spans stacked at the works after painting.",
+  "w": 960,
+  "h": 1280,
+  "big": 960
+ },
+ {
+  "id": "props-beam-formwork",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Props under beam formwork",
+  "desc": "Telescopic props with fork heads carrying timber bearers and slab spans under a reinforced beam.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "rectangular-pier-formwork",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Rectangular pier formwork",
+  "desc": "Heavy stiffened steel panels for a rounded-rectangular pier, being checked before dispatch.",
+  "w": 763,
+  "h": 1290,
+  "big": 763
+ },
+ {
+  "id": "galvanised-props",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "Galvanised props",
+  "desc": "Hot-dip galvanised telescopic props with cast prop nuts and G-pins.",
+  "w": 900,
+  "h": 1600,
+  "big": 900
+ },
+ {
   "id": "shipyard-stern",
   "cat": "industrial",
   "catLabel": "Industrial & shipyard",
@@ -120,14 +170,34 @@
   "big": 1600
  },
  {
-  "id": "shipyard-hull",
-  "cat": "industrial",
-  "catLabel": "Industrial & shipyard",
-  "title": "Hull-side scaffold towers",
-  "desc": "Free-standing scaffold towers along the hull of a vessel on the slipway.",
-  "w": 1600,
-  "h": 1200,
-  "big": 1600
+  "id": "pier-staging",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Pier staging",
+  "desc": "Scaffold staging built around a bridge pier, with the working deck at the top.",
+  "w": 640,
+  "h": 480,
+  "big": 640
+ },
+ {
+  "id": "wall-formwork-run",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Wall formwork, full run",
+  "desc": "Panels and props lined up for inspection on the shop floor.",
+  "w": 1356,
+  "h": 540,
+  "big": 1356
+ },
+ {
+  "id": "screw-jacks",
+  "cat": "products",
+  "catLabel": "Products & stock",
+  "title": "Screw jacks",
+  "desc": "Adjustable screw jacks with fixed U-head and swivel base plate.",
+  "w": 500,
+  "h": 333,
+  "big": 500
  },
  {
   "id": "tank-scaffolding",
@@ -135,6 +205,36 @@
   "catLabel": "Industrial & shipyard",
   "title": "Tank scaffolding",
   "desc": "A ring of scaffold towers around a large steel tank for fabrication and painting.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "slab-table-props",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Slab formwork on props and cuplock",
+  "desc": "Telescopic props and cuplock standards supporting timber-beam slab formwork indoors.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "pier-on-site",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Pier formwork on site",
+  "desc": "A pier lift in progress, with SATCON access towers around the shutter.",
+  "w": 864,
+  "h": 1152,
+  "big": 864
+ },
+ {
+  "id": "shipyard-hull",
+  "cat": "industrial",
+  "catLabel": "Industrial & shipyard",
+  "title": "Hull-side scaffold towers",
+  "desc": "Free-standing scaffold towers along the hull of a vessel on the slipway.",
   "w": 1600,
   "h": 1200,
   "big": 1600
