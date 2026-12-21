@@ -54,14 +54,14 @@ function badge(theme) {
   <circle r="196" fill="${t.bg}"/>
   <circle r="190" fill="none" stroke="${t.outer}" stroke-width="7"/>
   <circle r="146" fill="none" stroke="${t.outer}" stroke-width="2"/>
-  <g fill="${t.text}">${arc(f700, 'SATCON ENGINEERS PVT. LTD.', 21, 159, -90, true, 1.6)}</g>
+  <g fill="${t.text}">${arc(f800, 'SATCON', 27, 158, -90, true, 9)}</g>
   <g fill="${t.text}">${arc(f800, 'TO BUILD THE NATION', 24, 178, 90, false, 2.4)}</g>
   <path d="M-168 -8L-160 0L-168 8L-176 0Z M168 -8L176 0L168 8L160 0Z" fill="${t.accent}"/>
   <g class="rose">${rose({ light: t.light, dark: t.dark, ring: t.ring, orange: theme === 'mono' ? '#1A1A1A' : ORANGE, sColor: t.s })}</g>
 </g>`;
 }
 const wrapSvg = (w, h, body, label) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${label}">${body}</svg>\n`;
-const LABEL = 'SATCON Engineers Pvt. Ltd. — To Build the Nation';
+const LABEL = 'SATCON — To Build the Nation';
 
 for (const th of ['light', 'dark', 'mono']) {
   const name = th === 'light' ? 'satcon-badge.svg' : `satcon-badge-${th}.svg`;
@@ -72,15 +72,16 @@ for (const th of ['light', 'dark', 'mono']) {
 function lockup(theme) {
   const dark = theme === 'dark';
   const word = line(f800, 'SATCON', 0, 0, 132, 2);
-  const sub = line(f600, 'ENGINEERS PRIVATE LIMITED', 0, 0, 25, 6.4);
-  const tag = line(f700, 'TO BUILD THE NATION', 0, 0, 20, 5);
+  // tagline tracked out to the wordmark's width
+  const raw = line(f700, 'TO BUILD THE NATION', 0, 0, 24, 0);
+  const n = 'TO BUILD THE NATION'.length - 1;
+  const tag = line(f700, 'TO BUILD THE NATION', 0, 0, 24, (word.w - 8 - raw.w) / n);
   const x0 = 440;
-  const W = Math.ceil(x0 + Math.max(word.w, sub.w + 4) + 40);
+  const W = Math.ceil(x0 + word.w + 40);
   const body = `<g transform="translate(200 200)">${badge(dark ? 'dark' : 'light')}</g>
-  <path transform="translate(${x0} 232)" d="${word.d}" fill="${dark ? '#FFFFFF' : NAVY}"/>
-  <path transform="translate(${x0 + 4} 280)" d="${sub.d}" fill="${dark ? '#C9D6EE' : NAVY}"/>
-  <rect x="${x0 + 4}" y="304" width="${sub.w}" height="2" fill="${ORANGE}" opacity=".9"/>
-  <path transform="translate(${x0 + 4 + (sub.w - tag.w) / 2} 340)" d="${tag.d}" fill="${ORANGE}"/>`;
+  <path transform="translate(${x0} 222)" d="${word.d}" fill="${dark ? '#FFFFFF' : NAVY}"/>
+  <rect x="${x0 + 4}" y="250" width="${word.w - 8}" height="3" fill="${ORANGE}"/>
+  <path transform="translate(${x0 + 4} 294)" d="${tag.d}" fill="${dark ? '#C9D6EE' : NAVY}"/>`;
   return wrapSvg(W, 400, body, LABEL);
 }
 writeFileSync(OUT + 'satcon-logo.svg', lockup('light'));
