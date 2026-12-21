@@ -14,7 +14,7 @@
       <a class="c-card reveal" href="tel:{{phoneHref}}" data-cursor="Call"><span class="mono">Call · {{contactPerson}}</span><b>{{phone}}</b><p>{{hours}}</p></a>
       <a class="c-card c-wa reveal" href="https://wa.me/{{whatsapp}}?text=Hello%20SATCON%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" data-cursor="Chat"><span class="mono">WhatsApp</span><b>Chat with us</b><p>Drawings, BOQs and site photos welcome</p></a>
       <a class="c-card reveal" href="tel:{{landlineHref}}" data-cursor="Call"><span class="mono">Office</span><b>{{landline}}</b><p>Also {{phone2}} · Fax {{fax}}</p></a>
-      <div class="c-card c-mail reveal"><span class="mono">Email</span><a href="mailto:{{email}}"><b>{{email}}</b></a><p>Marketing: <a href="mailto:{{email2}}">{{email2}}</a></p></div>
+      <div class="c-card c-mail reveal"><span class="mono">Email</span><a href="mailto:{{email}}"><b>{{email}}</b></a>{{#if email2}}<p>Marketing: <a href="mailto:{{email2}}">{{email2}}</a></p>{{/if}}{{#unless email2}}<p>Enquiries, drawings and quotations</p>{{/unless}}</div>
       <a class="c-card reveal" href="https://www.google.com/maps/search/?api=1&amp;query={{mapQuery}}" target="_blank" rel="noopener" data-cursor="Map"><span class="mono">Visit · {{hqName}}</span><b>Next to Pune Airport</b><p>{{addressLine1}}, Lohagaon, {{city}} {{pin}}</p></a>
       <a class="c-card reveal" href="about.html" data-cursor="About"><span class="mono">Registered company</span><b>{{shortLegal}}</b><p>CIN {{cin}} · since {{brandSince}}</p></a>
     </div>

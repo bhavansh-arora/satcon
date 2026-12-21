@@ -92,7 +92,7 @@ function render(tpl, page) {
       telephone: site.landline,
       faxNumber: site.fax,
       email: site.email,
-      contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', name: site.contactPerson, telephone: site.phone, email: site.email2, areaServed: 'IN', availableLanguage: ['en', 'hi', 'mr'] }],
+      contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', name: site.contactPerson, telephone: site.phone, email: site.email2 || site.email, areaServed: 'IN', availableLanguage: ['en', 'hi', 'mr'] }],
       address: { '@type': 'PostalAddress', streetAddress: `${site.hqName}, ${site.addressLine1}, ${site.addressLine2}`, addressLocality: site.city, addressRegion: site.state, postalCode: site.pin, addressCountry: 'IN' },
       identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: site.cin },
       image: site.siteUrl + '/assets/img/photos/satcon-house-1084.webp',

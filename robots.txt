@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.satcon.co.in/sitemap.xml
+Sitemap: https://satconengineers.com/sitemap.xml

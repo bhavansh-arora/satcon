@@ -37,7 +37,7 @@
       <a href="tel:{{phoneHref}}">{{phone}} · {{contactPerson}}</a>
       <a href="tel:{{landlineHref}}">{{landline}}</a>
       <a href="mailto:{{email}}">{{email}}</a>
-      <a href="mailto:{{email2}}">{{email2}}</a>
+      {{#if email2}}<a href="mailto:{{email2}}">{{email2}}</a>{{/if}}
     </div>
   </div>
   <div class="ftr-mark" aria-hidden="true">

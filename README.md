@@ -50,7 +50,7 @@ Registry details were taken from public company-data listings (Tracxn, InstaFina
 - Registered office: Sr. No. 74/2, Sant Nagar, Lohegaon–Wagholi Road, Pune 411047
 - Activity shown as NIC 25119 (structural metal products), inferred from the CIN
 
-Contact details come from the company's business card: Avinash Kolaki, +91 96118 65590 (used as the main and WhatsApp number), +91 83085 52515, office +91 20 2668 2715, fax +91 20 2668 9893, satconpune@gmail.com, marketing@satcon.co.in, SATCON House, 74/2, Lane No. 1, Sant Nagar, next to Pune Airport, Lohagaon, Pune 411047. The About page lists SATCON House as the head office and the MCA address above as the registered office.
+Contact details come from the company's business card: Avinash Kolaki, +91 96118 65590 (used as the main and WhatsApp number), +91 83085 52515, office +91 20 2668 2715, fax +91 20 2668 9893, satconpune@gmail.com, marketing@satcon.co.in (hidden, old domain), SATCON House, 74/2, Lane No. 1, Sant Nagar, next to Pune Airport, Lohagaon, Pune 411047. The About page lists SATCON House as the head office and the MCA address above as the registered office.
 
 Photos: `assets/img/photos/` holds the head office (SATCON House) and the manufacturing unit, supplied by the client and converted to WebP. The factory's address is not on the card, so the site gives none.
 
@@ -65,4 +65,5 @@ Please confirm or supply:
 6. **GSTIN**: the GST number on IndiaMART appears to belong to the earlier proprietorship, so it is not shown. Add the company's GSTIN if wanted.
 7. **Gallery captions**: check each photo's title and caption in `src/work.json`, and send project names, clients or locations if they can be shown.
 8. **Directors / team, client logos, testimonials and certifications**: none were invented. Send real ones to add a proof section.
-9. **Domain**: `siteUrl` in `site.json` (used for canonical links, the sitemap and the share image) is now `https://www.satcon.co.in`, the domain on the card. The preview still runs at `https://satcon.codebunny.net`.
+9. **Domain**: the site is served at `https://satconengineers.com` (the `CNAME` file GitHub added). `siteUrl` in `site.json` matches it, so canonical links, the sitemap and share previews point there.
+10. **Marketing email**: the card's marketing@satcon.co.in is on the old domain, so it is hidden (`email2` is empty in `site.json`). Fill `email2` in again with a working address, e.g. one on satconengineers.com, to show it on the contact page and footer.
