@@ -54,6 +54,8 @@ Contact details come from the company's business card: Avinash Kolaki, +91 96118
 
 Photos: `assets/img/photos/` holds the head office (SATCON House) and the manufacturing unit, supplied by the client and converted to WebP. The factory's address is not on the card, so the site gives none.
 
+Work gallery: `gallery.html` shows 14 photos of executed work supplied by the client (one duplicate and one blurry shot left out). Camera watermarks and date stamps were cropped off. Photos and their titles, captions and categories live in `src/work.json`, and the images are in `assets/img/work/` (800 px and 1600 px WebP). To add a photo, save both sizes there and add an entry to `work.json`. The captions describe what each photo shows; project names, clients and locations were not given, so none are stated.
+
 Please confirm or supply:
 1. **WhatsApp**: confirm +91 96118 65590 is on WhatsApp, since all enquiries go there. Otherwise change `whatsapp` in `site.json`.
 2. **Business hours**: "Mon – Sat · 9:30 am – 6:30 pm" is a placeholder.
@@ -61,5 +63,6 @@ Please confirm or supply:
 4. **Product specifications** are typical industry sizes (e.g. 48.3 mm cuplock tube, 600×600 plates, 2.0–4.0 m props), labelled "typical" on the site. Replace them with SATCON's actual sizes and finishes.
 5. **Manufacturing unit**: share its location if it should appear on the site and map.
 6. **GSTIN**: the GST number on IndiaMART appears to belong to the earlier proprietorship, so it is not shown. Add the company's GSTIN if wanted.
-7. **Directors / team, client logos, projects, testimonials and certifications**: none were invented. Send real ones to add a projects page and a proof section.
-8. **Domain**: `siteUrl` in `site.json` (used for canonical links, the sitemap and the share image) is now `https://www.satcon.co.in`, the domain on the card. The preview still runs at `https://satcon.codebunny.net`.
+7. **Gallery captions**: check each photo's title and caption in `src/work.json`, and send project names, clients or locations if they can be shown.
+8. **Directors / team, client logos, testimonials and certifications**: none were invented. Send real ones to add a proof section.
+9. **Domain**: `siteUrl` in `site.json` (used for canonical links, the sitemap and the share image) is now `https://www.satcon.co.in`, the domain on the card. The preview still runs at `https://satcon.codebunny.net`.

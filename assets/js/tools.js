@@ -311,8 +311,72 @@
     });
   }
 
+  /* ---------- work gallery: filters + lightbox ---------- */
+  function initGallery(root) {
+    const g = root.querySelector('[data-gallery]');
+    if (!g) return;
+    const items = [...g.querySelectorAll('.wk')];
+    const tabs = [...g.querySelectorAll('[data-gfilter]')];
+    tabs.forEach(t => t.addEventListener('click', () => {
+      const f = t.dataset.gfilter;
+      tabs.forEach(x => { const on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+      items.forEach(it => { const show = f === 'all' || it.dataset.cat === f; it.hidden = !show; if (show) it.classList.add('is-in'); });
+      window.ScrollTrigger && ScrollTrigger.refresh();
+    }));
+
+    const lb = g.querySelector('.lb');
+    if (!lb || typeof lb.showModal !== 'function') return;
+    const img = lb.querySelector('.lb-img');
+    let list = [], idx = 0, opener = null;
+    const show = i => {
+      idx = (i + list.length) % list.length;
+      const b = list[idx];
+      img.classList.remove('is-on');
+      img.onload = () => img.classList.add('is-on');
+      img.src = b.dataset.full; img.alt = b.querySelector('img').alt;
+      if (img.complete) img.classList.add('is-on');
+      lb.querySelector('.lb-meta').textContent = b.dataset.catLabel;
+      lb.querySelector('.lb-title').textContent = b.dataset.title;
+      lb.querySelector('.lb-desc').textContent = b.dataset.desc;
+      lb.querySelector('.lb-count').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+      // warm the next photo
+      const n = list[(idx + 1) % list.length]; if (n) { const pre = new Image(); pre.src = n.dataset.full; }
+    };
+    const close = () => lb.close();
+    lb.addEventListener('close', () => { window.SatconLenis?.start(); document.documentElement.classList.remove('lb-open'); opener?.focus({ preventScroll: true }); });
+    g.querySelectorAll('.wk-hit').forEach(b => b.addEventListener('click', () => {
+      list = [...g.querySelectorAll('.wk:not([hidden]) .wk-hit')];
+      opener = b;
+      window.SatconLenis?.stop(); document.documentElement.classList.add('lb-open');
+      lb.showModal(); show(list.indexOf(b));
+    }));
+    lb.addEventListener('click', e => {
+      const a = e.target.closest('[data-lb]')?.dataset.lb;
+      if (a === 'prev') show(idx - 1); else if (a === 'next') show(idx + 1); else if (a === 'close' || e.target === lb || e.target.classList.contains('lb-stage')) close();
+    });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+    });
+    let x0 = null;
+    lb.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    lb.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); });
+  }
+
+  /* ---------- drag-to-scroll strips (mouse only; touch scrolls natively) ---------- */
+  function initDrag(root) {
+    root.querySelectorAll('[data-drag]').forEach(el => {
+      let down = false, sx = 0, sl = 0, moved = false;
+      el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = el.scrollLeft; });
+      addEventListener('pointerup', () => { down = false; el.classList.remove('is-drag'); });
+      el.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; el.classList.add('is-drag'); } el.scrollLeft = sl - dx; });
+      el.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+      el.addEventListener('dragstart', e => e.preventDefault());
+    });
+  }
+
   window.SatconTools = {
-    init(root) { [initMini, initEstimator, initProducts, initQuote, initContact].forEach(fn => { try { fn(root); } catch (e) { console.error(e); } }); },
+    init(root) { [initMini, initEstimator, initProducts, initQuote, initContact, initGallery, initDrag].forEach(fn => { try { fn(root); } catch (e) { console.error(e); } }); },
     fillRange
   };
 })();

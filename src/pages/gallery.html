@@ -1,0 +1,36 @@
+<!--meta {"title":"Work Gallery — Formwork, Scaffolding & Staging Executed by SATCON Engineers","desc":"Photos of formwork and scaffolding work by SATCON Engineers, Pune: circular and rectangular pier formwork, pier caps, box-girder segment moulds, wall and column formwork, high-rise staging and shipyard scaffolding.","nav":"gallery","label":"Work"} -->
+<section class="phero ghero" data-theme="dark">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <p class="eyebrow">Work gallery · {{work:count}} photos</p>
+    <h1 class="h1 split">Steel that's already <em>carried the load.</em></h1>
+    <p class="lead">Pier shutters, segment moulds, wall and column formwork on our shop floor, and scaffolding at work on sites and shipyards. Tap any photo to see it full size.</p>
+  </div>
+  <svg class="phero-hook" viewBox="0 0 120 400" aria-hidden="true"><path d="M60 0V300" stroke="#c9d3dd" stroke-width="2"/><rect x="44" y="290" width="32" height="22" rx="4" fill="#f26b21"/><path d="M60 312v14a12 12 0 1 1-12 12" stroke="#e9edf1" stroke-width="5" fill="none"/></svg>
+</section>
+
+<section class="sec gallery" data-theme="light" data-gallery>
+  <div class="wrap">
+    <div class="filters" role="toolbar" aria-label="Filter photos">
+      <div class="tabs">
+        <button type="button" class="tab is-on" data-gfilter="all" aria-pressed="true">All <span class="tab-n">{{work:count}}</span></button>
+        <button type="button" class="tab" data-gfilter="formwork" aria-pressed="false">Formwork</button>
+        <button type="button" class="tab" data-gfilter="site" aria-pressed="false">On site</button>
+        <button type="button" class="tab" data-gfilter="industrial" aria-pressed="false">Industrial &amp; shipyard</button>
+      </div>
+    </div>
+    <div class="wk-grid">{{work:grid}}</div>
+    <div class="g-cta reveal">
+      <div><p class="eyebrow">Your project next</p><h2 class="h2 split">Need something <em>made to drawing?</em></h2><p class="lead">Pier, pier-cap, segment, wall and column formwork are fabricated to your project's drawings. Send them over and we'll come back with a quotation.</p></div>
+      <div class="g-cta-act"><a href="estimator.html#quote" class="btn btn-lg magnetic" data-cursor="Quote">Request a quote <span aria-hidden="true">→</span></a><a href="https://wa.me/{{whatsapp}}?text=Hello%20SATCON%2C%20I%20saw%20your%20work%20gallery%20and%20have%20an%20enquiry." class="btn btn-dark btn-lg" target="_blank" rel="noopener">WhatsApp drawings</a></div>
+    </div>
+  </div>
+  <dialog class="lb" aria-label="Photo viewer">
+    <div class="lb-stage"><img class="lb-img" alt=""></div>
+    <div class="lb-bar">
+      <p class="lb-cap"><span class="mono lb-meta"></span><b class="lb-title"></b><span class="lb-desc"></span></p>
+      <div class="lb-nav"><button type="button" class="lb-btn" data-lb="prev" aria-label="Previous photo">←</button><span class="mono lb-count"></span><button type="button" class="lb-btn" data-lb="next" aria-label="Next photo">→</button></div>
+    </div>
+    <button type="button" class="lb-close" data-lb="close" aria-label="Close photo viewer">×</button>
+  </dialog>
+</section>

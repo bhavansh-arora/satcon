@@ -1,0 +1,142 @@
+[
+ {
+  "id": "circular-pier-formwork",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Circular pier formwork",
+  "desc": "Tapered round pier shutter, trial-assembled on its base frame at the works.",
+  "w": 1356,
+  "h": 540,
+  "big": 1356
+ },
+ {
+  "id": "circular-pier-trial",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Circular pier formwork, full height",
+  "desc": "Stacked round shutters with access frames for a stage-by-stage trial fit.",
+  "w": 763,
+  "h": 1080,
+  "big": 763
+ },
+ {
+  "id": "rectangular-pier-formwork",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Rectangular pier formwork",
+  "desc": "Heavy stiffened steel panels for a rounded-rectangular pier, being checked before dispatch.",
+  "w": 763,
+  "h": 1290,
+  "big": 763
+ },
+ {
+  "id": "pier-cap-formwork",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Pier-cap formwork",
+  "desc": "A large pier-head shutter with its supporting frame, assembled in the workshop.",
+  "w": 1600,
+  "h": 719,
+  "big": 1600
+ },
+ {
+  "id": "segment-mould",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Box-girder segment mould",
+  "desc": "Steel mould for a precast box-girder segment, set on its adjustable base frame.",
+  "w": 1600,
+  "h": 900,
+  "big": 1600
+ },
+ {
+  "id": "wall-formwork-props",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Wall formwork with push-pull props",
+  "desc": "A long run of blue steel wall shutters, braced by adjustable alignment props.",
+  "w": 1356,
+  "h": 540,
+  "big": 1356
+ },
+ {
+  "id": "wall-formwork-run",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Wall formwork, full run",
+  "desc": "Panels and props lined up for inspection on the shop floor.",
+  "w": 1356,
+  "h": 540,
+  "big": 1356
+ },
+ {
+  "id": "column-formwork",
+  "cat": "formwork",
+  "catLabel": "Formwork",
+  "title": "Column formwork",
+  "desc": "Steel-framed column box with plywood face and tie-rod clamps.",
+  "w": 960,
+  "h": 1280,
+  "big": 960
+ },
+ {
+  "id": "pier-on-site",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Pier formwork on site",
+  "desc": "A pier lift in progress, with SATCON access towers around the shutter.",
+  "w": 864,
+  "h": 1152,
+  "big": 864
+ },
+ {
+  "id": "building-staging",
+  "cat": "site",
+  "catLabel": "On site",
+  "title": "Slab staging on a high-rise",
+  "desc": "Scaffold staging carrying slab and beam formwork floors above ground.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "shipyard-bow",
+  "cat": "industrial",
+  "catLabel": "Industrial & shipyard",
+  "title": "Shipyard access scaffolding",
+  "desc": "Scaffolding around a ship's bow section under construction.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "shipyard-stern",
+  "cat": "industrial",
+  "catLabel": "Industrial & shipyard",
+  "title": "Hull access scaffolding",
+  "desc": "Access scaffolds for welding crews working on a hull block.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "shipyard-hull",
+  "cat": "industrial",
+  "catLabel": "Industrial & shipyard",
+  "title": "Hull-side scaffold towers",
+  "desc": "Free-standing scaffold towers along the hull of a vessel on the slipway.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ },
+ {
+  "id": "tank-scaffolding",
+  "cat": "industrial",
+  "catLabel": "Industrial & shipyard",
+  "title": "Tank scaffolding",
+  "desc": "A ring of scaffold towers around a large steel tank for fabrication and painting.",
+  "w": 1600,
+  "h": 1200,
+  "big": 1600
+ }
+]

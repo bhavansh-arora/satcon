@@ -10,6 +10,22 @@ const site = JSON.parse(readFileSync(join(src, 'site.json'), 'utf8'));
 const partial = n => readFileSync(join(src, 'partials', n + '.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const work = JSON.parse(readFileSync(join(src, 'work.json'), 'utf8'));
+const workImg = (w, sizes, eager) => `<img src="assets/img/work/${w.id}-800.webp" srcset="assets/img/work/${w.id}-800.webp ${Math.min(800, w.w)}w, assets/img/work/${w.id}-1600.webp ${w.big}w" sizes="${sizes}" width="${w.w}" height="${w.h}" ${eager ? '' : 'loading="lazy" '}decoding="async" alt="${esc(w.title + ' — ' + w.desc)}">`;
+function workGrid() {
+  return work.map((w, i) => `
+  <figure class="wk reveal" data-cat="${w.cat}">
+    <button type="button" class="wk-hit" data-work="${i}" data-full="assets/img/work/${w.id}-1600.webp" data-title="${esc(w.title)}" data-desc="${esc(w.desc)}" data-cat-label="${esc(w.catLabel)}" data-cursor="View" aria-label="Open photo: ${esc(w.title)}">${workImg(w, '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw', i < 3)}<span class="wk-zoom" aria-hidden="true"></span></button>
+    <figcaption><span class="mono">${String(i + 1).padStart(2, '0')} · ${w.catLabel}</span><b>${w.title}</b></figcaption>
+  </figure>`).join('');
+}
+function workStrip() {
+  return ['pier-cap-formwork', 'segment-mould', 'column-formwork', 'wall-formwork-props', 'shipyard-bow', 'building-staging'].map(id => {
+    const w = work.find(x => x.id === id);
+    return `<a class="wks-item" href="gallery.html" data-cursor="Gallery">${workImg(w, '(max-width: 700px) 80vw, 34vw')}<span class="wks-cap"><span class="mono">${w.catLabel}</span>${w.title}</span></a>`;
+  }).join('');
+}
+
 const addressText = `${site.hqName}, ${site.addressLine1}, ${site.addressLine2}, ${site.city}, ${site.state} ${site.pin}, ${site.country}`;
 
 function productCards() {
@@ -60,6 +76,9 @@ function render(tpl, page) {
     'products:data': productData(),
     'products:options': site.products.map(p => `<option value="${esc(p.name)}">${p.name}</option>`).join(''),
     'address': addressText,
+    'work:grid': workGrid(),
+    'work:strip': workStrip(),
+    'work:count': String(work.length),
     'year': String(new Date().getFullYear()),
     'config': `<script>window.SATCON=${JSON.stringify({ phone: site.phone, phoneHref: site.phoneHref, whatsapp: site.whatsapp, email: site.email, formEndpoint: site.formEndpoint, replyPromise: site.replyPromise })}</script>`,
     'schema': JSON.stringify({
