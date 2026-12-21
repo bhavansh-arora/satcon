@@ -17,13 +17,15 @@ Plain static site: no framework, no build step needed to host it. GitHub Pages s
 
 ## Logo
 
-`assets/img/`:
-- `satcon-logo.svg`: horizontal lockup for dark backgrounds
-- `satcon-logo-light.svg`: horizontal lockup for light backgrounds
-- `satcon-logo-stacked.svg`: stacked lockup with "Since 2007"
-- `favicon.svg`, `apple-touch-icon.png`, `og.png` (social share image)
+Redrawn as clean vectors from SATCON's own compass emblem ("To Build the Nation"). `assets/img/`:
+- `satcon-badge.svg`: full-colour round badge (navy + orange) for white backgrounds
+- `satcon-badge-dark.svg`: the badge for dark backgrounds
+- `satcon-badge-mono.svg`: one-colour version (stamps, letterheads, engraving)
+- `satcon-logo.svg` / `satcon-logo-dark.svg`: horizontal lockup, badge + SATCON wordmark + "To build the nation"
+- `favicon.svg`, `satcon-emblem-dark.svg`: compass emblem without ring text, for small sizes
+- `apple-touch-icon.png`, `og.png` (social share image)
 
-The mark is a rectilinear **S built from scaffold standards and ledgers**, with safety-yellow cuplock nodes at each joint and a brace in the lower bay. All text in the logo files is outlined (no font needed).
+Brand colours: navy `#14285A`, orange `#F26B21`. All logo text is outlined, so no font is needed.
 
 ## Editing
 

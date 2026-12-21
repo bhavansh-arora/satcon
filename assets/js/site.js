@@ -267,10 +267,10 @@
     if (reduce) { loader.remove(); return Promise.resolve(); }
     return new Promise(res => {
       const tl = gsap.timeline({ onComplete: () => { loader.remove(); res(); } });
-      tl.to(loader.querySelector('.mark-s'), { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' })
-        .to(loader.querySelectorAll('.mark-node'), { opacity: 1, scale: 1, stagger: 0.06, duration: 0.3, ease: 'back.out(3)', startAt: { scale: 0, transformOrigin: '50% 50%' } }, '-=.4')
-        .to(loader.querySelector('.mark-brace'), { opacity: 0.75, duration: 0.3 }, '-=.2')
-        .from(loader.querySelectorAll('.loader-word b, .loader-word span, .loader-meta'), { y: 20, opacity: 0, stagger: 0.08, duration: 0.5 }, '-=.6')
+      const bd = loader.querySelector('.loader-badge');
+      tl.fromTo(bd, { opacity: 0, scale: 0.6, rotate: -120 }, { opacity: 1, scale: 1, rotate: 0, duration: 1.1, ease: 'expo.out' })
+        .fromTo(bd.querySelectorAll('.rose'), { rotate: -200, transformOrigin: '50% 50%' }, { rotate: 0, duration: 1.2, ease: 'power3.out' }, '<')
+        .fromTo(loader.querySelectorAll('.loader-word, .loader-meta'), { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.5 }, '-=.7')
         .to(loader.querySelector('.loader-bar i'), { width: '100%', duration: 0.8, ease: 'power1.inOut' }, '-=.4')
         .to(loader.querySelector('.loader-cable'), { height: '50vh', duration: 0.5, ease: 'power2.out' }, '-=.3')
         .to(loader.querySelector('.loader-cable'), { height: 0, duration: 0.9, ease: 'power3.in' })

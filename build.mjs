@@ -2,7 +2,7 @@
 // Usage: node build.mjs
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { drawings, mark } from './src/draw.mjs';
+import { drawings, mark, badge } from './src/draw.mjs';
 
 const root = new URL('.', import.meta.url).pathname;
 const src = join(root, 'src');
@@ -53,6 +53,8 @@ function render(tpl, page) {
   const tokens = {
     'mark': mark(),
     'mark:plain': mark({ bg: false }),
+    'badge': badge('dark'),
+    'badge:light': badge('light'),
     'products:cards': productCards(),
     'products:bento': productBento(),
     'products:data': productData(),

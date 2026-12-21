@@ -43,10 +43,10 @@
       for (let i = 0; i < floors; i++) {
         const y = GROUND - (i + 1) * FLOOR_H;
         const g = el('g', { class: 'floor' + (fresh && i === floors - 1 ? ' new' : '') });
-        g.appendChild(el('rect', { x: BX, y, width: BW, height: FLOOR_H, fill: i % 2 ? '#18232f' : '#1b2733' }));
+        g.appendChild(el('rect', { x: BX, y, width: BW, height: FLOOR_H, fill: i % 2 ? '#172a4a' : '#1a2e52' }));
         for (let w = 0; w < 4; w++) {
           const lit = (i * 7 + w * 3) % 5 === 0;
-          g.appendChild(el('rect', { x: BX + 18 + w * 46, y: y + 12, width: 28, height: 20, fill: lit ? '#ffb400' : '#0b1118', opacity: lit ? .85 : 1 }));
+          g.appendChild(el('rect', { x: BX + 18 + w * 46, y: y + 12, width: 28, height: 20, fill: lit ? '#f26b21' : '#0b1730', opacity: lit ? .85 : 1 }));
         }
         g.appendChild(el('rect', { x: BX - 4, y: y - 2, width: BW + 8, height: 6, fill: '#c9d3dd' }));
         floorsG.appendChild(g);
@@ -59,10 +59,10 @@
       scafG.appendChild(el('path', { d, stroke: '#e9edf1', 'stroke-width': 2, opacity: .8 }));
       let b = '';
       for (let y = GROUND; y - 22 >= top; y -= 44) b += `M${BX - 30} ${y}L${BX - 6} ${y - 22}M${BX - 6} ${y - 22}L${BX - 30} ${y - 44}`;
-      scafG.appendChild(el('path', { d: b, stroke: '#ffb400', 'stroke-width': 1.5, opacity: .7 }));
+      scafG.appendChild(el('path', { d: b, stroke: '#f26b21', 'stroke-width': 1.5, opacity: .7 }));
       for (let y = GROUND - 22; y >= top; y -= 44) {
-        scafG.appendChild(el('rect', { x: BX - 34, y: y - 3, width: 8, height: 6, fill: '#ffb400' }));
-        scafG.appendChild(el('rect', { x: BX - 10, y: y - 3, width: 8, height: 6, fill: '#ffb400' }));
+        scafG.appendChild(el('rect', { x: BX - 34, y: y - 3, width: 8, height: 6, fill: '#f26b21' }));
+        scafG.appendChild(el('rect', { x: BX - 10, y: y - 3, width: 8, height: 6, fill: '#f26b21' }));
       }
       target.setAttribute('y', topY() - 8);
       floorsOut && (floorsOut.textContent = floors);

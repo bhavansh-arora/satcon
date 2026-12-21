@@ -70,16 +70,13 @@ export const drawings = {
     <path class="faint" d="M122 90l16 -10M78 110l-16 10"/>`)
 };
 
-// The SATCON mark: a rectilinear "S" built from scaffold standards & ledgers,
-// with cuplock nodes at each joint and a brace in the lower bay.
-export const markPath = 'M44 14H20V32H44V50H20';
-export const markNodes = [[44, 14], [20, 14], [20, 32], [44, 32], [44, 50], [20, 50]];
+// The SATCON emblem: compass rose with the orange "S" centre (from the company's own logo).
+import { readFileSync } from 'node:fs';
+const brand = JSON.parse(readFileSync(new URL('./brand.json', import.meta.url), 'utf8'));
 
 export function mark({ cls = 'mark', bg = true } = {}) {
-  return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
-    ${bg ? '<rect class="mark-bg" x="1" y="1" width="62" height="62" rx="10"/>' : ''}
-    <path class="mark-brace" d="M20 32L44 50" />
-    <path class="mark-s" d="${markPath}" pathLength="1"/>
-    ${markNodes.map(([x, y], i) => `<rect class="mark-node" style="--i:${i}" x="${x - 4}" y="${y - 4}" width="8" height="8" rx="1.5"/>`).join('')}
-  </svg>`;
+  return `<svg class="${cls}" viewBox="-200 -200 400 400" aria-hidden="true">${bg ? '<circle class="mark-bg" r="196"/><circle class="mark-ring" r="176" pathLength="1"/>' : ''}<g class="mark-rose"><g transform="scale(${bg ? 1.18 : 1.4})">${brand.roseDark}</g></g></svg>`;
+}
+export function badge(theme = 'dark') {
+  return `<svg class="badge-svg" viewBox="-200 -200 400 400" role="img" aria-label="SATCON Engineers Pvt. Ltd. — To Build the Nation">${theme === 'dark' ? brand.badgeDark : brand.badgeLight}</svg>`;
 }
