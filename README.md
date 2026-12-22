@@ -54,7 +54,11 @@ Contact details come from the company's business card: Avinash Kolaki, +91 96118
 
 Photos: `assets/img/photos/` holds the head office (SATCON House) and the manufacturing unit, supplied by the client and converted to WebP. The factory's address is not on the card, so the site gives none.
 
-Work gallery: `gallery.html` shows 30 photos supplied by the client: executed work plus products and stock. One duplicate, one blurry shot and one diagram carrying another company's Alibaba watermark were left out. Two refinery images in `assets/img/art/` are used only as unlabelled background art (home "Industrial plants" row, About "What we stand for"). Camera watermarks and date stamps were cropped off. Photos and their titles, captions and categories live in `src/work.json`, and the images are in `assets/img/work/` (800 px and 1600 px WebP). To add a photo, save both sizes there and add an entry to `work.json`. The captions describe what each photo shows; project names, clients and locations were not given, so none are stated.
+Work gallery: `gallery.html` shows 28 photos supplied by the client: executed work plus products and stock. One duplicate, one blurry shot and one diagram carrying another company's Alibaba watermark were left out. Two refinery images in `assets/img/art/` are used only as unlabelled background art (home "Industrial plants" row, About "What we stand for"). Camera watermarks and date stamps were cropped off. Photos and their titles, captions and categories live in `src/work.json`, and the images are in `assets/img/work/` (800 px and 1600 px WebP). To add a photo, save both sizes there and add an entry to `work.json`. The captions describe what each photo shows; project names, clients and locations were not given, so none are stated.
+
+Clients: `src/clients.json` lists 54 client names from the client's document (typed names plus the names on its logos). They appear as a moving band on the home page and as a numbered list on About (`about.html#clients`). The logos in the document are 105 px web images, too small to show sharply, so names are shown as text. Spellings tidied: CemIndia, Consolidated, Punj Lloyd Ltd, Power Mech, Serene Properties, Mahalaxmi (written "MAHALXMIO"). Left out: one unreadable "MB" logo and two fragments ("Engineering and Construction Company", "Roads & Infrastructures").
+
+Office photo: cropped to the blue SATCON facade (the plain side wall with drain pipes is out of frame) and lightly toned.
 
 Please confirm or supply:
 1. **WhatsApp**: confirm +91 96118 65590 is on WhatsApp, since all enquiries go there. Otherwise change `whatsapp` in `site.json`.
@@ -64,6 +68,7 @@ Please confirm or supply:
 5. **Manufacturing unit**: share its location if it should appear on the site and map.
 6. **GSTIN**: the GST number on IndiaMART appears to belong to the earlier proprietorship, so it is not shown. Add the company's GSTIN if wanted.
 7. **Gallery captions**: check each photo's title and caption in `src/work.json`, and send project names, clients or locations if they can be shown.
-8. **Directors / team, client logos, testimonials and certifications**: none were invented. Send real ones to add a proof section.
+8. **Clients**: confirm the spellings in `src/clients.json`, and the full names behind the two fragments. Larger logo files (SVG or 400 px+) would allow a logo wall.
+8a. **Directors / team, testimonials and certifications**: none were invented. Send real ones to add a proof section.
 9. **Domain**: the site is served at `https://satconengineers.com` (the `CNAME` file GitHub added). `siteUrl` in `site.json` matches it, so canonical links, the sitemap and share previews point there.
 10. **Marketing email**: the card's marketing@satcon.co.in is on the old domain, so it is hidden (`email2` is empty in `site.json`). Fill `email2` in again with a working address, e.g. one on satconengineers.com, to show it on the contact page and footer.

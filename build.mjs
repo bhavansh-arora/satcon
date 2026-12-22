@@ -19,6 +19,19 @@ function workGrid() {
     <figcaption><span class="mono">${String(i + 1).padStart(2, '0')} · ${w.catLabel}</span><b>${w.title}</b></figcaption>
   </figure>`).join('');
 }
+const clients = JSON.parse(readFileSync(join(src, 'clients.json'), 'utf8'));
+function clientRow(list, dir) {
+  const items = list.map(c => `<li>${esc(c)}</li>`).join('');
+  return `<div class="cl-row cl-${dir}"><ul class="cl-track">${items}</ul><ul class="cl-track" aria-hidden="true">${items}</ul></div>`;
+}
+function clientMarquee() {
+  const half = Math.ceil(clients.length / 2);
+  return clientRow(clients.slice(0, half), 'l') + clientRow(clients.slice(half), 'r');
+}
+function clientList() {
+  const sorted = [...clients].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+  return sorted.map((c, i) => `<li class="reveal"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${esc(c)}</li>`).join('');
+}
 function workStrip() {
   return ['pier-cap-formwork', 'segment-mould', 'column-formwork', 'wall-formwork-props', 'shipyard-bow', 'building-staging'].map(id => {
     const w = work.find(x => x.id === id);
@@ -76,6 +89,9 @@ function render(tpl, page) {
     'products:data': productData(),
     'products:options': site.products.map(p => `<option value="${esc(p.name)}">${p.name}</option>`).join(''),
     'address': addressText,
+    'clients:marquee': clientMarquee(),
+    'clients:list': clientList(),
+    'clients:count': String(clients.length),
     'work:grid': workGrid(),
     'work:strip': workStrip(),
     'work:count': String(work.length),
@@ -95,7 +111,7 @@ function render(tpl, page) {
       contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', name: site.contactPerson, telephone: site.phone, email: site.email2 || site.email, areaServed: 'IN', availableLanguage: ['en', 'hi', 'mr'] }],
       address: { '@type': 'PostalAddress', streetAddress: `${site.hqName}, ${site.addressLine1}, ${site.addressLine2}`, addressLocality: site.city, addressRegion: site.state, postalCode: site.pin, addressCountry: 'IN' },
       identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: site.cin },
-      image: site.siteUrl + '/assets/img/photos/satcon-house-1084.webp',
+      image: site.siteUrl + '/assets/img/photos/satcon-house-768.webp',
       description: 'Manufacturer of scaffolding, shuttering and formwork systems in Pune, India. Brand established 2007.'
     })
   };

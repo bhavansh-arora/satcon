@@ -517,7 +517,7 @@ html.locked { overflow: hidden; }
 .places { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; align-items: end; }
 .place { margin: 0; }
 .place-img { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--concrete); }
-.place-office .place-img { aspect-ratio: 1084 / 928; }
+.place-office .place-img { aspect-ratio: 768 / 928; }
 .place-factory .place-img { aspect-ratio: 3 / 2; }
 .place-img img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; display: block; }
 .js .place.reveal { transform: none; }
@@ -586,6 +586,23 @@ html.lb-open { overflow: hidden; }
 .wks-cap .mono { display: block; color: var(--safety); margin-bottom: 4px; }
 @media (hover: hover) { .wks-item:hover img { transform: scale(1.05); } }
 
+/* ---------- clients ---------- */
+.clients { overflow: hidden; }
+.cl-marquee { display: grid; gap: 14px; }
+.cl-row { display: flex; width: max-content; }
+.cl-track { display: flex; flex: none; margin: 0; padding: 0; list-style: none; animation: clScroll 70s linear infinite; }
+.cl-r .cl-track { animation-direction: reverse; animation-duration: 80s; }
+.cl-marquee:hover .cl-track { animation-play-state: paused; }
+.cl-track li { display: flex; align-items: center; white-space: nowrap; padding: 18px 28px; margin-right: 14px; border: 1px solid var(--line-d); border-radius: 999px; font: 700 clamp(17px, 1.6vw, 22px)/1 var(--f-display); font-stretch: 108%; color: var(--text-d); transition: background .3s, color .3s, border-color .3s; }
+.cl-track li::before { content: ""; width: 8px; height: 8px; margin-right: 14px; background: var(--safety); transform: rotate(45deg); flex: none; }
+@media (hover: hover) { .cl-track li:hover { background: var(--safety); color: var(--ink); border-color: var(--safety); } .cl-track li:hover::before { background: var(--ink); } }
+@keyframes clScroll { to { transform: translateX(-100%); } }
+.cl-note { max-width: 46ch; margin: 0; }
+.cl-list-sec { background: var(--concrete); }
+.cl-list { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 32px; border-top: 1.5px solid var(--ink); padding-top: 8px; }
+.cl-list li { break-inside: avoid; display: flex; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line-l); font-weight: 600; }
+.cl-list .mono { color: #c4501a; flex: none; width: 2.4em; }
+
 /* ---------- contact ---------- */
 .contact-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; margin-top: 20px; }
 .c-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -595,6 +612,7 @@ html.lb-open { overflow: hidden; }
 .c-mail p a { text-decoration-color: rgba(196, 80, 26, .5); }
 .c-card.c-wa .mono { color: #15803d; }
 .c-mail b { font-size: clamp(19px, 1.75vw, 24px); overflow-wrap: normal; word-break: normal; }
+.c-office .place-img { aspect-ratio: 1 / 1; }
 .c-office { position: sticky; top: calc(var(--hdr) + 20px); }
 .c-office figcaption { border-top-color: var(--line-l); }
 .c-card { display: block; text-decoration: none; background: var(--white); border: 1px solid var(--line-l); border-radius: var(--r-lg); padding: var(--s6) var(--s5); transition: transform .4s var(--ease), background .3s, color .3s; }
@@ -684,6 +702,7 @@ html.lb-open { overflow: hidden; }
   .scroll-cue { display: none; }
   .places { grid-template-columns: 1fr; gap: var(--s7); }
   .wk-grid { columns: 2; }
+  .cl-list { columns: 2; }
   .g-cta { grid-template-columns: 1fr; }
   .c-cards { grid-template-columns: 1fr 1fr; }
   .c-office { position: static; }
@@ -733,6 +752,7 @@ html.lb-open { overflow: hidden; }
   .bom-head { flex-direction: column; align-items: flex-start; }
   .c-cards { grid-template-columns: 1fr; }
   .wk-grid { columns: 1; }
+  .cl-list { columns: 1; }
   .lb-bar { flex-direction: column; align-items: stretch; }
   .lb-nav { justify-content: space-between; }
   .lb-desc { display: none; }
@@ -759,5 +779,8 @@ html.lb-open { overflow: hidden; }
   .js .ftr-mark .ftr-word span { transform: none !important; }
   .js .assemble.is-armed .t-step { opacity: 1; }
   .ticker-track { animation: none; }
+  .cl-row { width: auto; flex-wrap: wrap; padding-inline: var(--gutter); }
+  .cl-track { animation: none; flex-wrap: wrap; }
+  .cl-track[aria-hidden] { display: none; }
 }
 @media (min-width: 701px) and (max-width: 1200px) { .c-cards { grid-template-columns: 1fr 1fr; } }
