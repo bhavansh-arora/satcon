@@ -28,6 +28,10 @@ function clientMarquee() {
   const half = Math.ceil(clients.length / 2);
   return clientRow(clients.slice(0, half), 'l') + clientRow(clients.slice(half), 'r');
 }
+const clientLogos = JSON.parse(readFileSync(join(src, 'client-logos.json'), 'utf8'));
+function clientLogoWall() {
+  return `<ul class="lw">${clientLogos.map(c => `<li class="lw-tile reveal" title="${esc(c.name)}"><img src="assets/img/clients/${c.logo}" width="${c.w}" height="${c.h}" alt="${esc(c.name)}" loading="lazy" decoding="async"></li>`).join('')}</ul>`;
+}
 function clientList() {
   const sorted = [...clients].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
   return sorted.map((c, i) => `<li class="reveal"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${esc(c)}</li>`).join('');
@@ -92,6 +96,7 @@ function render(tpl, page) {
     'clients:marquee': clientMarquee(),
     'clients:list': clientList(),
     'clients:count': String(clients.length),
+    'clients:logos': clientLogoWall(),
     'work:grid': workGrid(),
     'work:strip': workStrip(),
     'work:count': String(work.length),

@@ -598,6 +598,13 @@ html.lb-open { overflow: hidden; }
 @media (hover: hover) { .cl-track li:hover { background: var(--safety); color: var(--ink); border-color: var(--safety); } .cl-track li:hover::before { background: var(--ink); } }
 @keyframes clScroll { to { transform: translateX(-100%); } }
 .cl-note { max-width: 46ch; margin: 0; }
+.lw { list-style: none; margin: 0 0 var(--s7); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.lw-tile { display: grid; place-items: center; height: 112px; min-width: 0; padding: 12px; background: #fff; border-radius: var(--r); border: 1px solid var(--line-l); transition: transform .35s var(--ease), box-shadow .35s; }
+.lw-tile img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+@media (hover: hover) { .lw-tile:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11, 23, 48, .18); } }
+.clients .lw-tile { border-color: transparent; }
+.clients .lw { margin-bottom: 0; }
+.clients .cl-marquee { margin-top: var(--s7); }
 .cl-list-sec { background: var(--concrete); }
 .cl-list { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 32px; border-top: 1.5px solid var(--ink); padding-top: 8px; }
 .cl-list li { break-inside: avoid; display: flex; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line-l); font-weight: 600; }
@@ -753,6 +760,8 @@ html.lb-open { overflow: hidden; }
   .c-cards { grid-template-columns: 1fr; }
   .wk-grid { columns: 1; }
   .cl-list { columns: 1; }
+  .lw { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .lw-tile { padding: 8px; height: 92px; }
   .lb-bar { flex-direction: column; align-items: stretch; }
   .lb-nav { justify-content: space-between; }
   .lb-desc { display: none; }
