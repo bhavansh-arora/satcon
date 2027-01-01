@@ -5,6 +5,8 @@ const require = createRequire('/tmp/claude-0/s/521801066226/scratchpad/deps/');
 const opentype = require('opentype.js');
 const F = w => opentype.parse(readFileSync(`/tmp/claude-0/s/521801066226/scratchpad/deps/node_modules/@fontsource/archivo/files/archivo-latin-${w}-normal.woff`).buffer);
 const f800 = F(800), f700 = F(700), f600 = F(600);
+// bold serif for the centre S (Liberation Serif Bold, SIL OFL; drawn as a path)
+const fSerif = opentype.parse(readFileSync('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf').buffer);
 const OUT = '/home/user/satcon/assets/img/';
 const NAVY = '#14285A', NAVY_L = '#3E5C9A', ORANGE = '#F26B21';
 
@@ -36,11 +38,12 @@ function rose({ light, dark, ring, orange, sColor, knobs = true }) {
   let s = '';
   [45, 135, 225, 315].forEach(r => (s += pt(84, 9, r, light, dark)));
   s += `<circle r="46" fill="none" stroke="${ring}" stroke-width="5"/>`;
-  if (knobs) [45, 135, 225, 315].forEach(r => (s += `<g transform="rotate(${r})"><rect x="-3" y="-64" width="6" height="16" rx="3" fill="${ring}"/></g>`));
+  s += `<circle r="60" fill="none" stroke="${ring}" stroke-width="3"/>`;
+  if (knobs) [45, 135, 225, 315].forEach(r => (s += `<g transform="rotate(${r})"><rect x="-3" y="-67" width="6" height="19" rx="3" fill="${ring}"/></g>`));
   [0, 90, 180, 270].forEach(r => (s += pt(132, 15, r, light, dark)));
   s += `<circle r="31" fill="${orange}" stroke="${sColor === '#FFFFFF' ? '#FFFFFF' : 'none'}" stroke-width="3"/>`;
-  const S = line(f800, 'S', 0, 0, 44);
-  s += `<path transform="translate(${(-S.w / 2).toFixed(2)} 15.5) skewX(-8)" d="${S.d}" fill="${sColor}"/>`;
+  const sp = fSerif.charToGlyph('S').getPath(0, 0, 50), bb = sp.getBoundingBox();
+  s += `<path transform="translate(${(-(bb.x1 + bb.x2) / 2).toFixed(2)} ${(-(bb.y1 + bb.y2) / 2).toFixed(2)})" d="${sp.toPathData(2)}" fill="${sColor}"/>`;
   return s;
 }
 
