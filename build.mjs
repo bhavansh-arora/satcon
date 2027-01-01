@@ -1,6 +1,7 @@
 // SATCON static site build: src/pages + src/partials → repo root.
 // Usage: node build.mjs
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { drawings, mark, badge } from './src/draw.mjs';
 
@@ -138,7 +139,9 @@ for (const f of pages) {
   page.canonical = site.siteUrl + '/' + (f === 'index.html' ? '' : f);
   const body = raw.slice(m ? m[0].length : 0);
   const html = render(partial('layout').replace('{{body}}', body), page);
-  writeFileSync(join(root, f), html);
+  // version tag on CSS/JS links so phones fetch the new file after each update
+  const stamped = html.replace(/(href|src)="(assets\/(?:css|js|vendor)\/[^"?]+\.(?:css|js))"/g, (_, a, u) => `${a}="${u}?v=${createHash('md5').update(readFileSync(join(root, u))).digest('hex').slice(0, 8)}"`);
+  writeFileSync(join(root, f), stamped);
   if (!page.noindex) urls.push(page.canonical);
   console.log('built', f);
 }
