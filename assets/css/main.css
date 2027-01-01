@@ -704,7 +704,7 @@ html.lb-open { overflow: hidden; }
   .scene { position: relative; height: auto; margin-top: 8px; }
   .scene-svg { position: relative; right: auto; width: 100%; max-width: 620px; margin: 0 auto; max-height: none; }
   .intro-grid { grid-template-columns: 1fr; }
-  .badge { width: 200px; justify-self: end; margin-top: -20px; }
+  .badge { width: min(220px, 60vw); justify-self: center; margin-top: 0; }
   .console { position: relative; right: auto; bottom: auto; width: auto; margin: -8px var(--gutter) 28px; }
   .scroll-cue { display: none; }
   .places { grid-template-columns: 1fr; gap: var(--s7); }
